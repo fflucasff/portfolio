@@ -1,0 +1,316 @@
+// LFF Industries 3.0 — esquema de dados.
+// Alvo: MySQL 8 da Hostinger. Rode `npm run db:migrate` em producao.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- acesso
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  nome         String
+  senhaHash    String    @db.Text
+  ativo        Boolean   @default(true)
+  ultimoLogin  DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  sessoes   AdminSession[]
+  auditoria AuditLog[]
+  notas     LeadNote[]
+
+  @@map("admin_user")
+}
+
+/// Sessoes persistidas: permitem revogar acesso sem trocar o segredo global.
+model AdminSession {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique @db.VarChar(64)
+  expiraEm  DateTime
+  criadoEm  DateTime @default(now())
+  ip        String?  @db.VarChar(64)
+  userAgent String?  @db.VarChar(255)
+
+  user AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiraEm])
+  @@map("admin_session")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  acao       String   @db.VarChar(64)
+  entidade   String   @db.VarChar(64)
+  entidadeId String?  @db.VarChar(64)
+  detalhe    String?  @db.Text
+  ip         String?  @db.VarChar(64)
+  criadoEm   DateTime @default(now())
+
+  user AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([criadoEm])
+  @@index([entidade, entidadeId])
+  @@map("audit_log")
+}
+
+// ---------------------------------------------------------------- leads
+
+enum LeadStatus {
+  novo
+  contato
+  qualificado
+  proposta
+  negociacao
+  fechado
+  perdido
+}
+
+model Lead {
+  id              String     @id @default(cuid())
+  nome            String     @db.VarChar(160)
+  email           String     @db.VarChar(190)
+  whatsapp        String     @db.VarChar(40)
+  preferencia     String     @db.VarChar(20)
+  empresa         String?    @db.VarChar(160)
+  segmento        String?    @db.VarChar(120)
+  siteAtual       String?    @db.VarChar(255)
+  servico         String     @db.VarChar(60)
+  descricao       String     @db.Text
+  objetivos       String?    @db.Text
+  funcionalidades String?    @db.Text
+  orcamento       String?    @db.VarChar(60)
+  prazo           String?    @db.VarChar(60)
+  urgencia        String?    @db.VarChar(40)
+  status          LeadStatus @default(novo)
+
+  // Atribuicao de origem
+  origemUrl   String? @db.VarChar(500)
+  referrer    String? @db.VarChar(500)
+  utmSource   String? @db.VarChar(120)
+  utmMedium   String? @db.VarChar(120)
+  utmCampaign String? @db.VarChar(120)
+  utmTerm     String? @db.VarChar(120)
+  utmContent  String? @db.VarChar(120)
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  notas LeadNote[]
+
+  @@index([status])
+  @@index([criadoEm])
+  @@map("lead")
+}
+
+model LeadNote {
+  id       String   @id @default(cuid())
+  leadId   String
+  autorId  String?
+  texto    String   @db.Text
+  criadoEm DateTime @default(now())
+
+  lead  Lead       @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  autor AdminUser? @relation(fields: [autorId], references: [id], onDelete: SetNull)
+
+  @@index([leadId])
+  @@map("lead_note")
+}
+
+// ------------------------------------------------------------- projetos
+
+enum ProjectStatus {
+  rascunho
+  publicado
+  arquivado
+}
+
+enum ProjectNature {
+  comercial
+  autoral
+  academico
+  conceitual
+  confidencial
+  saas
+}
+
+model Project {
+  id        String        @id @default(cuid())
+  slug      String        @unique @db.VarChar(120)
+  nome      String        @db.VarChar(160)
+  cliente   String?       @db.VarChar(160)
+  segmento  String        @db.VarChar(120)
+  categoria String        @db.VarChar(120)
+  natureza  ProjectNature @default(comercial)
+  status    ProjectStatus @default(rascunho)
+  ano       String        @db.VarChar(9)
+  destaque  Boolean       @default(false)
+  ordem     Int           @default(100)
+
+  resumo       String  @db.VarChar(400)
+  descricao    String? @db.Text
+  contexto     String? @db.Text
+  participacao String? @db.Text
+  problema     String? @db.Text
+  solucao      String? @db.Text
+  decisao      String? @db.Text
+  resultado    String? @db.Text
+
+  funcionalidades Json?
+  tecnologias     Json?
+
+  url     String? @db.VarChar(400)
+  demoUrl String? @db.VarChar(400)
+  repoUrl String? @db.VarChar(400)
+
+  capa        String  @db.VarChar(400)
+  capaAlt     String  @db.VarChar(300)
+  layout      String  @default("browser-window") @db.VarChar(40)
+  corDestaque String? @db.VarChar(16)
+
+  seoTitle       String? @db.VarChar(200)
+  seoDescription String? @db.VarChar(300)
+  ogImage        String? @db.VarChar(400)
+
+  publicadoEm  DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  midias ProjectMedia[]
+
+  @@index([status, destaque, ordem])
+  @@index([natureza])
+  @@map("project")
+}
+
+model ProjectMedia {
+  id        String  @id @default(cuid())
+  projectId String
+  url       String  @db.VarChar(400)
+  alt       String  @db.VarChar(300)
+  caption   String? @db.VarChar(300)
+  kind      String  @default("galeria") @db.VarChar(20)
+  largura   Int?
+  altura    Int?
+  ordem     Int     @default(0)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, ordem])
+  @@map("project_media")
+}
+
+// -------------------------------------------------------------- produtos
+
+model Product {
+  id          String  @id @default(cuid())
+  slug        String  @unique @db.VarChar(120)
+  nome        String  @db.VarChar(160)
+  tagline     String  @db.VarChar(300)
+  descricao   String  @db.Text
+  problema    String  @db.Text
+  publico     String  @db.VarChar(300)
+  estagio     String  @default("conceito") @db.VarChar(30)
+  url         String? @db.VarChar(400)
+  capa        String? @db.VarChar(400)
+  capaAlt     String? @db.VarChar(300)
+  tecnologias Json?
+  ordem       Int     @default(100)
+  publicado   Boolean @default(false)
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("product")
+}
+
+// --------------------------------------------------------------- artigos
+
+model ArticleCategory {
+  id      String    @id @default(cuid())
+  slug    String    @unique @db.VarChar(120)
+  nome    String    @db.VarChar(120)
+  artigos Article[]
+
+  @@map("article_category")
+}
+
+model Article {
+  id          String  @id @default(cuid())
+  slug        String  @unique @db.VarChar(160)
+  titulo      String  @db.VarChar(220)
+  resumo      String  @db.VarChar(400)
+  conteudo    String  @db.LongText
+  capa        String? @db.VarChar(400)
+  capaAlt     String? @db.VarChar(300)
+  categoriaId String?
+  tags        Json?
+  publicado   Boolean @default(false)
+
+  seoTitle       String? @db.VarChar(200)
+  seoDescription String? @db.VarChar(300)
+
+  publicadoEm  DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  categoria ArticleCategory? @relation(fields: [categoriaId], references: [id], onDelete: SetNull)
+
+  @@index([publicado, publicadoEm])
+  @@map("article")
+}
+
+// ----------------------------------------------------------- configuracao
+
+/// Pares chave-valor do conteudo institucional editavel pelo painel.
+model SiteSetting {
+  chave        String   @id @db.VarChar(80)
+  valor        String   @db.Text
+  atualizadoEm DateTime @updatedAt
+
+  @@map("site_setting")
+}
+
+model StatItem {
+  id        String  @id @default(cuid())
+  chave     String  @unique @db.VarChar(60)
+  prefixo   String? @db.VarChar(16)
+  valor     String  @db.VarChar(40)
+  sufixo    String? @db.VarChar(24)
+  titulo    String  @db.VarChar(120)
+  descricao String  @db.VarChar(400)
+  ordem     Int     @default(100)
+  visivel   Boolean @default(true)
+
+  atualizadoEm DateTime @updatedAt
+
+  @@map("stat_item")
+}
+
+// ----------------------------------------------------------------- midia
+
+model MediaAsset {
+  id          String   @id @default(cuid())
+  url         String   @unique @db.VarChar(400)
+  nomeArquivo String   @db.VarChar(255)
+  mime        String   @db.VarChar(80)
+  tamanho     Int
+  largura     Int?
+  altura      Int?
+  alt         String?  @db.VarChar(300)
+  legenda     String?  @db.VarChar(300)
+  pasta       String?  @db.VarChar(120)
+  criadoEm    DateTime @default(now())
+
+  @@index([pasta])
+  @@map("media_asset")
+}

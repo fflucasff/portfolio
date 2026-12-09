@@ -1,0 +1,127 @@
+/* LFF Industries — Design System 2.0
+   Gerado a partir de tokens.json. Nao edite a mao: edite o token e gere de novo.
+   Requer tokens.css carregado antes, que e quem define os valores por tema. */
+
+@theme {
+  /* cores — os valores reais vivem em tokens.css, por tema */
+  --color-acid-100: var(--acid-100);
+  --color-acid-200: var(--acid-200);
+  --color-acid-300: var(--acid-300);
+  --color-acid-400: var(--acid-400);
+  --color-acid-500: var(--acid-500);
+  --color-acid-600: var(--acid-600);
+  --color-acid-700: var(--acid-700);
+  --color-acid-800: var(--acid-800);
+  --color-acid-900: var(--acid-900);
+  --color-carbon-900: var(--carbon-900);
+  --color-carbon-850: var(--carbon-850);
+  --color-carbon-800: var(--carbon-800);
+  --color-carbon-750: var(--carbon-750);
+  --color-carbon-700: var(--carbon-700);
+  --color-carbon-600: var(--carbon-600);
+  --color-carbon-500: var(--carbon-500);
+  --color-steel-800: var(--steel-800);
+  --color-steel-700: var(--steel-700);
+  --color-steel-600: var(--steel-600);
+  --color-steel-550: var(--steel-550);
+  --color-steel-525: var(--steel-525);
+  --color-steel-500: var(--steel-500);
+  --color-steel-400: var(--steel-400);
+  --color-steel-300: var(--steel-300);
+  --color-steel-200: var(--steel-200);
+  --color-steel-150: var(--steel-150);
+  --color-steel-100: var(--steel-100);
+  --color-steel-050: var(--steel-050);
+  --color-steel-000: var(--steel-000);
+  --color-teal-100: var(--teal-100);
+  --color-teal-400: var(--teal-400);
+  --color-teal-700: var(--teal-700);
+  --color-teal-900: var(--teal-900);
+  --color-coral-100: var(--coral-100);
+  --color-coral-400: var(--coral-400);
+  --color-coral-700: var(--coral-700);
+  --color-coral-900: var(--coral-900);
+  --color-amber-100: var(--amber-100);
+  --color-amber-400: var(--amber-400);
+  --color-amber-700: var(--amber-700);
+  --color-amber-900: var(--amber-900);
+  --color-azure-100: var(--azure-100);
+  --color-azure-400: var(--azure-400);
+  --color-azure-700: var(--azure-700);
+  --color-azure-900: var(--azure-900);
+  --color-surface-base: var(--surface-base);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-scrim: var(--scrim);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-ink-on-brand: var(--ink-on-brand);
+  --color-ink-on-status: var(--ink-on-status);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-press: var(--brand-press);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-border: var(--brand-border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+
+  /* espacamento */
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+
+  /* raios */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+
+  /* sombras */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glow: var(--shadow-glow);
+  --shadow-inset-line: var(--shadow-inset-line);
+
+  /* familias */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}

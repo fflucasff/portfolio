@@ -1,0 +1,143 @@
+/* Ordem obrigatoria do Design System: tokens -> fontes -> base do projeto. */
+@import '../styles/tokens.css';
+@import '../styles/fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--surface-base);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 26px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: var(--ink-on-brand);
+  }
+
+  /* O anel de foco nunca sai. 2px solidos, 2px de deslocamento. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img, svg, video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Escala tipografica do Design System, exposta como classe utilitaria. */
+  .t-display-xl { font-family: var(--font-display); font-size: clamp(44px, 7.4vw, 72px); line-height: 0.95; font-weight: 700; letter-spacing: -0.03em; }
+  .t-display-lg { font-family: var(--font-display); font-size: clamp(36px, 5.6vw, 56px); line-height: 1; font-weight: 700; letter-spacing: -0.028em; }
+  .t-display-md { font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
+  .t-display-sm { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; }
+  .t-h1 { font-family: var(--font-display); font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+  .t-h2 { font-family: var(--font-display); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.015em; }
+  .t-h3 { font-family: var(--font-display); font-size: 21px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .t-h4 { font-family: var(--font-display); font-size: 18px; line-height: 26px; font-weight: 600; }
+  .t-h5 { font-family: var(--font-display); font-size: 16px; line-height: 22px; font-weight: 600; }
+  .t-lead { font-family: var(--font-sans); font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; font-weight: 400; }
+  .t-body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; }
+  .t-body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 22px; }
+  .t-caption { font-family: var(--font-sans); font-size: 13px; line-height: 18px; }
+  .t-micro { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 500; }
+  .t-label { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  .t-code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; }
+  .t-data { font-family: var(--font-mono); font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.01em; }
+  .t-data-lg { font-family: var(--font-mono); font-size: clamp(28px, 3.4vw, 34px); line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+
+  /* Faixa de conteudo. Toda secao do site usa esta medida. */
+  .shell {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .shell { padding-inline: var(--space-10); }
+  }
+
+  /* Grid tecnico: a malha de referencia da marca, desenhada com as linhas do tema. */
+  .grid-tecnico {
+    background-image:
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .regua-topo {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--border) 0,
+      var(--border) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  }
+}
+
+@layer utilities {
+  .pular-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 700;
+  }
+
+  .pular-link:focus {
+    left: var(--space-4);
+    top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--brand);
+    color: var(--ink-on-brand);
+    border-radius: var(--radius-sm);
+  }
+
+  .borda-hairline {
+    box-shadow: var(--shadow-inset-line);
+  }
+}
+
+/* Toda animacao respeita a preferencia do sistema. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

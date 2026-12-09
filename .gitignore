@@ -1,4 +1,41 @@
+# dependencias
 node_modules/
+.pnp
+.pnp.js
+
+# build
+.next/
+out/
+build/
 dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ambiente
+.env
+.env.local
+.env.production
+.env.development.local
+.env.test.local
+.env.production.local
+
+# midia enviada pelo painel (persistente, fora do git)
+public/uploads/
+uploads/
+
+# testes
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# sistema
 .DS_Store
-*.local
+Thumbs.db
+*.log
+npm-debug.log*
+
+# prisma
+prisma/*.db
+prisma/*.db-journal
