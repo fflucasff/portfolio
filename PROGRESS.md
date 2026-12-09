@@ -154,10 +154,14 @@ Nada em andamento. As pendências abaixo não foram iniciadas.
 - [ ] **LFF Insights.** As tabelas `Article` e `ArticleCategory` existem no
       schema, mas não há interface nem rota. `sanitize-html` já está instalado
       para quando o editor for feito.
-- [ ] **LFF Project Studio.** Captura automatizada depende de Chromium no
-      servidor, o que hospedagem compartilhada normalmente não tem. O caminho
-      definido é um script CLI local (`npm run shots`, ainda não escrito) com o
-      Playwright que já está no projeto.
+- [ ] **LFF Project Studio no servidor.** A captura por URL no backend depende
+      de Chromium na hospedagem, o que compartilhada normalmente não tem, e
+      exigiria proteção contra SSRF. **O que existe e funciona:**
+      `npm run shots -- --url "https://exemplo.com" --slug meu-projeto` captura
+      localmente em 1440×900, 768×1024 e 390×844, em 2x, com animação desligada,
+      e salva em `public/img/projetos/`. A composição em template (moldura,
+      fundo, desktop + mobile) é feita pelos sete layouts do showcase, escolhidos
+      por projeto no painel.
 - [ ] **Galeria por projeto.** O modelo `ProjectMedia` e a renderização
       existem, mas o painel ainda não tem a interface de gerenciar a galeria.
       Hoje só a capa é editável.

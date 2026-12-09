@@ -90,6 +90,8 @@ npm run dev
 | `npm run db:migrate:dev` | `prisma migrate dev` — só local |
 | `npm run db:seed` | Seed idempotente |
 | `npm run db:admin` | Cria ou atualiza um administrador |
+| `npm run shots` | Captura telas de um projeto em três larguras |
+| `npm run check:viewports` | Confere as rotas em seis larguras |
 
 ## Estrutura
 
