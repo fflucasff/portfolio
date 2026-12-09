@@ -235,6 +235,16 @@ backup="$HOME/lff-backups/uploads-lff-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
 tar -czf "$backup" -C "$UPLOADS_DIR" . && tar -tzf "$backup" >/dev/null
 ```
 
+Na LFF, a mídia está em `/home/u909132333/lff-uploads` com permissão 700,
+fora do diretório publicado. O cron de mídia do hPanel roda às 00h UTC e
+mantém até sete cópias diárias em `lff-backups`, dentro da conta. Ele valida
+o índice do arquivo antes de substituir a cópia do dia. A primeira execução
+agendada segue pendente de conferência no hPanel.
+
+Para uma cópia manual, abra a raiz privada no gerenciador de arquivos,
+selecione apenas `lff-uploads` e use **Arquivar → .tar.gz**. Restrinja a cópia
+ao proprietário (600). Esse fluxo gerou a cópia manual de 09/12/2026.
+
 Mantenha cópias do diretório e do banco produzidas na mesma janela. Verifique
 se o backup do plano inclui o caminho configurado em `UPLOADS_DIR`. A cada
 redeploy de validação, grave uma imagem fictícia, confira o SHA-256 dos bytes

@@ -133,27 +133,47 @@ para `h3`.
   e sem rollback. Antes da importação, as contagens de projetos, galerias,
   produtos, configurações, indicadores, administradores, mídia e leads eram zero.
 - Importação inicial efetuada na Hostinger via phpMyAdmin, com SQL de inserção
-  em transação. O sitemap passou a listar 15 projetos. O conteúdo versionado
-  forneceu também 4 produtos, 4 indicadores e 15 configurações.
+  em transação. A consulta final confirmou 15 projetos, 4 produtos,
+  4 indicadores, 15 configurações e 1 administrador. O sitemap lista os
+  15 projetos. A reexecução local do seed preservou edições em um projeto,
+  sua galeria, um produto e uma configuração.
 - Administrador inicial criado. Login, cookie `HttpOnly`, `Secure` e
   `SameSite=Strict`, as sete telas administrativas, exportação CSV e logout
   verificados no domínio de produção.
 - Diretório privado `lff-uploads` e variável `UPLOADS_DIR` configurados no
   hPanel. O primeiro redeploy da configuração falhou durante a geração estática
-  do sitemap ao tentar acessar o MySQL. A correção de build e a rota `/uploads`
-  passaram na compilação isolada, com a etapa do Next usando um endereço de
-  banco indisponível.
-- Backup diário de mídia configurado no hPanel com rotação por dia da semana.
-  A primeira execução e a persistência de uma imagem após redeploy seguem em
-  verificação.
-
-## Em andamento
-
-- Publicação e validação da rota de mídia na Hostinger.
+  do sitemap ao tentar acessar o MySQL. A correção passou no build isolado
+  com o MySQL indisponível para a etapa do Next e em dois builds da Hostinger
+  a partir do commit `02a77e0`, em Node.js 22.
+- Upload e entrega da imagem de teste confirmados em produção. O redeploy
+  manual preservou a URL e o SHA-256 dos bytes servidos
+  (`ece9863056848bd4b2b9573424938196b26de0efed02bb92eb71943cfebe8ad2`).
+  Após a exclusão pelo painel, a mesma URL sem cache respondeu HTTP 404.
+- CRUD e publicação dinâmica de projeto fictício verificados. Rascunho em
+  HTTP 404, edição e publicação em HTTP 200, inclusão imediata no sitemap e
+  remoção confirmada no site e no sitemap. Lead fictício retornou HTTP 201,
+  exibiu as UTMs no painel e foi removido por identificador exato.
+- Backup manual `lff-uploads-backup-2026-12-09.tar.gz` criado no gerenciador
+  da Hostinger, com permissão 600. A pasta de mídia está com permissão 700.
+  Cron diário configurado às 00h UTC, com rotação por dia da semana.
+  A execução automática e uma restauração de teste seguem pendentes.
+- Typecheck, lint e 64 testes unitários passaram. A suíte pública de 44
+  testes em desktop e celular teve 35 aprovados na primeira execução. Os
+  9 restantes passaram na reexecução direcionada com um worker.
 
 ---
 
 ## Pendente
+
+### P0
+
+- [ ] Confirmar a primeira execução agendada do backup da mídia e validar uma
+      restauração em diretório separado.
+- [ ] Auditar e corrigir as dependências e executar a revisão de segurança
+      ampla em uma etapa dedicada.
+- [ ] Investigar a latência intermitente observada na primeira execução
+      paralela dos testes públicos. Uma verificação HTTP posterior respondeu
+      em menos de 250 ms para as dez rotas consultadas.
 
 ### P1
 
