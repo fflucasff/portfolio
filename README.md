@@ -88,8 +88,8 @@ npm run dev
 | `npm run test:e2e` | Testes de ponta a ponta (Playwright) |
 | `npm run db:migrate` | `prisma migrate deploy` — use em produção |
 | `npm run db:migrate:dev` | `prisma migrate dev` — só local |
-| `npm run db:seed` | Seed idempotente |
-| `npm run db:admin` | Cria ou atualiza um administrador |
+| `npm run db:seed` | Insere apenas conteúdo inicial ausente. Com `-- --check`, consulta contagens |
+| `npm run db:admin` | Cria ou atualiza um administrador. Com `--create-only`, preserva contas existentes |
 | `npm run shots` | Captura telas de um projeto em três larguras |
 | `npm run check:viewports` | Confere as rotas em seis larguras |
 
@@ -115,8 +115,8 @@ O site lê sempre por `src/lib/content.ts`:
 - Sem `DATABASE_URL`, lê de `src/content/`. O site institucional funciona
   normalmente; o painel mostra "Painel ainda não configurado" em vez de fingir.
 
-O seed usa o mesmo `src/content/`, então o primeiro deploy já nasce com os 15
-projetos migrados.
+O seed usa o mesmo `src/content/` para importar os 15 projetos. Execute-o
+separadamente após verificar as migrations e as contagens iniciais.
 
 ## Design System
 

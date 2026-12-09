@@ -9,7 +9,7 @@
  * Nao ha cadastro publico de administrador, e este script e o unico caminho.
  */
 import { randomBytes } from 'node:crypto'
-import { PrismaClient } from '@prisma/client'
+import { Prisma, PrismaClient } from '@prisma/client'
 import { hashPassword } from '../src/lib/password'
 
 const prisma = new PrismaClient()
@@ -40,27 +40,39 @@ async function main() {
     return
   }
 
-  const fornecida = process.env.ADMIN_PASSWORD
+  const fornecida = process.env.ADMIN_PASSWORD || undefined
   if (fornecida && fornecida.length < 12) {
     console.error('ADMIN_PASSWORD precisa ter ao menos 12 caracteres.')
     process.exitCode = 1
     return
   }
 
+  if (!fornecida && !process.stdout.isTTY) {
+    console.error('Use um terminal privado para gerar a senha ou forneça ADMIN_PASSWORD.')
+    process.exitCode = 1
+    return
+  }
+
+  const somenteCriar = process.argv.includes('--create-only')
   const senha = fornecida ?? senhaForte()
   const senhaHash = await hashPassword(senha)
-
-  const existente = await prisma.adminUser.findUnique({ where: { email } })
-  await prisma.adminUser.upsert({
-    where: { email },
-    create: { email, nome, senhaHash, ativo: true },
-    update: { nome, senhaHash, ativo: true },
-  })
-
-  // Trocar a senha encerra as sessoes abertas daquele usuario.
-  if (existente) {
-    await prisma.adminSession.deleteMany({ where: { userId: existente.id } })
+  if (somenteCriar) {
+    await prisma.adminUser.create({ data: { email, nome, senhaHash } })
+    console.log('Administrador criado.')
+    if (!fornecida) console.log('  senha:  ' + senha)
+    return
   }
+
+  const existente = await prisma.$transaction(async (db) => {
+    const usuario = await db.adminUser.findUnique({ where: { email } })
+    await db.adminUser.upsert({
+      where: { email },
+      create: { email, nome, senhaHash, ativo: true },
+      update: { nome, senhaHash, ativo: true },
+    })
+    if (usuario) await db.adminSession.deleteMany({ where: { userId: usuario.id } })
+    return usuario
+  })
 
   console.log('')
   console.log(existente ? 'Administrador atualizado.' : 'Administrador criado.')
@@ -77,7 +89,11 @@ async function main() {
 
 main()
   .catch((erro) => {
-    console.error('Falhou:', erro instanceof Error ? erro.message : erro)
+    if (erro instanceof Prisma.PrismaClientKnownRequestError && erro.code === 'P2002') {
+      console.error('Já existe um administrador com esse e-mail. Nenhum registro foi alterado.')
+    } else {
+      console.error('Falhou:', erro instanceof Prisma.PrismaClientKnownRequestError ? erro.code : erro?.name)
+    }
     process.exitCode = 1
   })
   .finally(() => prisma.$disconnect())

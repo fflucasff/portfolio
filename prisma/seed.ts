@@ -1,23 +1,36 @@
-/**
- * Seed idempotente.
- *
- * Roda com `npm run db:seed`. Pode ser executado quantas vezes for preciso:
- * cada registro e criado por `upsert` com chave estavel (slug ou chave), entao
- * nenhuma execucao duplica dado nem sobrescreve o que o painel ja editou em
- * registros que nao vem do conteudo versionado.
- */
-import { PrismaClient } from '@prisma/client'
+/** Importa apenas dados iniciais ausentes. Use --check para consultar sem gravar. */
+import { Prisma, PrismaClient } from '@prisma/client'
 import { projects } from '../src/content/projects'
 import { products, siteSettings, stats } from '../src/content/site'
 
 const prisma = new PrismaClient()
 
 async function main() {
-  console.log('[seed] iniciando')
+  const [projetos, galerias, produtos, indicadores, configuracoes, administradores, midias, leads] =
+    await prisma.$transaction([
+      prisma.project.count(),
+      prisma.projectMedia.count(),
+      prisma.product.count(),
+      prisma.statItem.count(),
+      prisma.siteSetting.count(),
+      prisma.adminUser.count(),
+      prisma.mediaAsset.count(),
+      prisma.lead.count(),
+    ])
+  console.log('[seed] registros existentes:', {
+    projetos, galerias, produtos, indicadores, configuracoes, administradores, midias, leads,
+  })
+  if (process.argv.includes('--check')) return
+
+  await prisma.$transaction(importarConteudo, { timeout: 60_000 })
+  console.log('[seed] importação confirmada')
+}
+
+async function importarConteudo(db: Prisma.TransactionClient) {
 
   // -------------------------------------------------------------- projetos
   let criados = 0
-  let atualizados = 0
+  let preservados = 0
   for (const p of projects) {
     const dados = {
       nome: p.nome,
@@ -52,37 +65,39 @@ async function main() {
       publicadoEm: p.publicadoEm ? new Date(p.publicadoEm) : null,
     }
 
-    const existente = await prisma.project.findUnique({ where: { slug: p.slug } })
+    const existente = await db.project.findUnique({
+      where: { slug: p.slug },
+      select: { id: true },
+    })
     if (existente) {
-      await prisma.project.update({ where: { slug: p.slug }, data: dados })
-      atualizados += 1
-    } else {
-      await prisma.project.create({ data: { slug: p.slug, ...dados } })
-      criados += 1
+      preservados += 1
+      continue
     }
 
-    if (p.galeria.length > 0) {
-      const projeto = await prisma.project.findUniqueOrThrow({ where: { slug: p.slug } })
-      await prisma.projectMedia.deleteMany({ where: { projectId: projeto.id } })
-      await prisma.projectMedia.createMany({
-        data: p.galeria.map((m, i) => ({
-          projectId: projeto.id,
-          url: m.url,
-          alt: m.alt,
-          caption: m.caption ?? null,
-          kind: m.kind,
-          largura: m.width ?? null,
-          altura: m.height ?? null,
-          ordem: i,
-        })),
-      })
-    }
+    await db.project.create({
+      data: {
+        slug: p.slug,
+        ...dados,
+        midias: {
+          create: p.galeria.map((m, i) => ({
+            url: m.url,
+            alt: m.alt,
+            caption: m.caption ?? null,
+            kind: m.kind,
+            largura: m.width ?? null,
+            altura: m.height ?? null,
+            ordem: i,
+          })),
+        },
+      },
+    })
+    criados += 1
   }
-  console.log(`[seed] projetos: ${criados} criados, ${atualizados} atualizados`)
+  console.log(`[seed] projetos: ${criados} novos, ${preservados} preservados`)
 
   // -------------------------------------------------------------- produtos
   for (const produto of products) {
-    await prisma.product.upsert({
+    await db.product.upsert({
       where: { slug: produto.slug },
       create: {
         slug: produto.slug,
@@ -99,26 +114,14 @@ async function main() {
         ordem: produto.ordem,
         publicado: produto.publicado,
       },
-      update: {
-        nome: produto.nome,
-        tagline: produto.tagline,
-        descricao: produto.descricao,
-        problema: produto.problema,
-        publico: produto.publico,
-        estagio: produto.estagio,
-        url: produto.url ?? null,
-        capa: produto.capa ?? null,
-        capaAlt: produto.capaAlt ?? null,
-        tecnologias: produto.tecnologias,
-        ordem: produto.ordem,
-      },
+      update: {},
     })
   }
-  console.log(`[seed] produtos: ${products.length} sincronizados`)
+  console.log(`[seed] produtos: ${products.length} verificados`)
 
   // ----------------------------------------------------------- indicadores
   for (const stat of stats) {
-    await prisma.statItem.upsert({
+    await db.statItem.upsert({
       where: { chave: stat.chave },
       create: {
         chave: stat.chave,
@@ -133,14 +136,14 @@ async function main() {
       update: {},
     })
   }
-  console.log(`[seed] indicadores: ${stats.length} sincronizados`)
+  console.log(`[seed] indicadores: ${stats.length} verificados`)
 
   // ---------------------------------------------------------- configuracao
   const entradas = Object.entries(siteSettings).filter(
     ([, valor]) => typeof valor === 'string' && valor.length > 0,
   ) as [string, string][]
   for (const [chave, valor] of entradas) {
-    await prisma.siteSetting.upsert({
+    await db.siteSetting.upsert({
       where: { chave },
       create: { chave, valor },
       update: {},
@@ -148,12 +151,11 @@ async function main() {
   }
   console.log(`[seed] configuracao: ${entradas.length} chaves`)
 
-  console.log('[seed] concluido')
 }
 
 main()
   .catch((erro) => {
-    console.error('[seed] falhou:', erro)
+    console.error('[seed] falhou:', erro instanceof Prisma.PrismaClientKnownRequestError ? erro.code : erro?.name ?? 'erro desconhecido')
     process.exitCode = 1
   })
   .finally(() => prisma.$disconnect())
