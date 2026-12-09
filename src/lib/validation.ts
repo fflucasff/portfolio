@@ -61,7 +61,7 @@ export const SERVICOS_BRIEFING = [
 
 export const briefingSchema = z.object({
   // Etapa 1
-  servico: z.enum(SERVICOS_BRIEFING, { message: 'Escolha uma solução.' }),
+  servico: z.enum(SERVICOS_BRIEFING, { errorMap: () => ({ message: 'Escolha uma solução.' }) }),
   // Etapa 2
   empresa: texto(160).optional().default(''),
   segmento: texto(120).optional().default(''),
@@ -79,9 +79,13 @@ export const briefingSchema = z.object({
   whatsapp: whatsappBr,
   email: z.string().trim().email('Informe um e-mail válido.').max(190),
   preferencia: z.enum(['whatsapp', 'email', 'qualquer']).default('whatsapp'),
-  privacidade: z.literal(true, { message: 'É preciso concordar com a política de privacidade.' }),
-  // Antiabuso: campo oculto que humano nao preenche.
-  website: z.string().max(0).optional().default(''),
+  privacidade: z.literal(true, {
+    errorMap: () => ({ message: 'É preciso concordar com a política de privacidade.' }),
+  }),
+  // Antiabuso: campo oculto que humano nao preenche. O schema aceita qualquer
+  // valor; quem decide e a rota, que responde 200 sem gravar. Recusar aqui
+  // avisaria ao robo que a armadilha foi detectada.
+  website: texto(200).optional().default(''),
   // Atribuicao
   origemUrl: texto(500).optional().default(''),
   referrer: texto(500).optional().default(''),
@@ -101,8 +105,10 @@ export const contatoSchema = z.object({
   whatsapp: whatsappBr,
   empresa: texto(160).optional().default(''),
   descricao: obrigatorio(10, 4000, 'A mensagem'),
-  privacidade: z.literal(true, { message: 'É preciso concordar com a política de privacidade.' }),
-  website: z.string().max(0).optional().default(''),
+  privacidade: z.literal(true, {
+    errorMap: () => ({ message: 'É preciso concordar com a política de privacidade.' }),
+  }),
+  website: texto(200).optional().default(''),
   origemUrl: texto(500).optional().default(''),
   referrer: texto(500).optional().default(''),
   utmSource: texto(120).optional().default(''),

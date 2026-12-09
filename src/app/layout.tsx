@@ -1,51 +1,62 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Analytics } from '@/components/site/analytics'
+import { getSettings } from '@/lib/content'
 import { env } from '@/lib/env'
 import { siteUrl } from '@/lib/seo'
-import { siteSettings } from '@/content/site'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: siteSettings.seoTitle,
-    template: `%s | ${siteSettings.empresaNome}`,
-  },
-  description: siteSettings.seoDescription,
-  applicationName: siteSettings.empresaNome,
-  authors: [{ name: siteSettings.empresaNome, url: siteUrl }],
-  creator: siteSettings.empresaNome,
-  publisher: siteSettings.empresaNome,
-  manifest: '/icons/site.webmanifest',
-  alternates: { canonical: siteUrl },
-  icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
-    ],
-    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
-    url: siteUrl,
-    siteName: siteSettings.empresaNome,
-    title: siteSettings.seoTitle,
+/**
+ * Metadata global.
+ *
+ * Le as configuracoes do banco quando ele existe, com fallback para o conteudo
+ * versionado. A leitura passa pelo cache por tag, entao continua compativel com
+ * a geracao estatica das paginas.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const siteSettings = await getSettings()
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: siteSettings.seoTitle,
+      template: `%s | ${siteSettings.empresaNome}`,
+    },
     description: siteSettings.seoDescription,
-    images: [{ url: '/img/og-default.png', width: 1200, height: 630, alt: siteSettings.empresaNome }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteSettings.seoTitle,
-    description: siteSettings.seoDescription,
-    images: ['/img/og-default.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
-  },
-  formatDetection: { telephone: false },
+    applicationName: siteSettings.empresaNome,
+    authors: [{ name: siteSettings.empresaNome, url: siteUrl }],
+    creator: siteSettings.empresaNome,
+    publisher: siteSettings.empresaNome,
+    manifest: '/icons/site.webmanifest',
+    alternates: { canonical: siteUrl },
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      ],
+      apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'pt_BR',
+      url: siteUrl,
+      siteName: siteSettings.empresaNome,
+      title: siteSettings.seoTitle,
+      description: siteSettings.seoDescription,
+      images: [{ url: '/img/og-default.png', width: 1200, height: 630, alt: siteSettings.empresaNome }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: siteSettings.seoTitle,
+      description: siteSettings.seoDescription,
+      images: ['/img/og-default.png'],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+    },
+    formatDetection: { telephone: false },
+  }
 }
 
 export const viewport: Viewport = {

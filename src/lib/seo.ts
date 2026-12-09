@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { env } from './env'
-import { siteSettings } from '@/content/site'
+import { siteSettings as settingsPadrao } from '@/content/site'
+import type { SiteSettings } from './types'
 
 export const siteUrl = env.siteUrl
 
@@ -40,7 +41,7 @@ export function metadataDePagina({
       url,
       title: titulo,
       description: descricao,
-      siteName: siteSettings.empresaNome,
+      siteName: settingsPadrao.empresaNome,
       locale: 'pt_BR',
       images: [{ url: og, width: 1200, height: 630, alt: titulo }],
       ...(publicadoEm ? { publishedTime: publicadoEm } : {}),
@@ -56,17 +57,23 @@ export function metadataDePagina({
 
 // --------------------------------------------------------- dados estruturados
 
-export function organizationSchema() {
+/**
+ * Dados estruturados da organizacao.
+ *
+ * Recebe as configuracoes vindas do banco, para que uma edicao no painel
+ * tambem atualize o JSON-LD. Sem argumento, usa o conteudo versionado.
+ */
+export function organizationSchema(settings: SiteSettings = settingsPadrao) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${siteUrl}/#organizacao`,
-    name: siteSettings.empresaNome,
+    name: settings.empresaNome,
     url: siteUrl,
     logo: absoluta('/brand/lff-simbolo-acid.svg'),
-    description: siteSettings.descricao,
-    slogan: siteSettings.slogan,
-    foundingDate: siteSettings.fundadaEm,
+    description: settings.descricao,
+    slogan: settings.slogan,
+    foundingDate: settings.fundadaEm,
     founder: {
       '@type': 'Person',
       name: 'Lucas Figueiredo Fernandes',
@@ -74,27 +81,27 @@ export function organizationSchema() {
     },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: siteSettings.cidade,
-      addressRegion: siteSettings.estado,
-      addressCountry: siteSettings.pais,
+      addressLocality: settings.cidade,
+      addressRegion: settings.estado,
+      addressCountry: settings.pais,
     },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      email: siteSettings.email,
+      email: settings.email,
       availableLanguage: ['Portuguese'],
     },
-    sameAs: [siteSettings.github, siteSettings.linkedin].filter(Boolean),
+    sameAs: [settings.github, settings.linkedin, settings.instagram].filter(Boolean),
   }
 }
 
-export function websiteSchema() {
+export function websiteSchema(settings: SiteSettings = settingsPadrao) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
     url: siteUrl,
-    name: siteSettings.empresaNome,
+    name: settings.empresaNome,
     inLanguage: 'pt-BR',
     publisher: { '@id': `${siteUrl}/#organizacao` },
   }
