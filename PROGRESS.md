@@ -1,0 +1,174 @@
+# Progresso
+
+Estado da LFF Industries 3.0. Atualizado em **9 de dezembro de 2026**.
+
+Branch: `feat/lff-website-3.0`. Nada foi publicado em produção.
+
+---
+
+## Pronto e verificado
+
+### Arquitetura e identidade
+
+- [x] Migração de Vite + React 18 para Next.js 15 (App Router) com TypeScript
+      estrito. O `App.jsx` de 730 linhas foi desmontado em rotas e componentes.
+- [x] Design System 2.0 aplicado: tokens, tipografia e os SVGs oficiais da
+      marca, versionados em `design-system/` e `public/brand/`.
+- [x] Fontes Space Grotesk, Manrope e IBM Plex Mono servidas localmente
+      (22 arquivos `.woff2`, subconjuntos latin e latin-ext). Nenhuma
+      requisição a `fonts.gstatic.com`.
+- [x] Acentuação portuguesa correta em toda a copy.
+
+### Conteúdo
+
+- [x] Os 15 projetos migrados de `src/data/projetos.js` para
+      `src/content/projects.ts`, preservando contexto, participação, problema,
+      solução, decisão, resultado, tecnologias, links e ordem de destaque.
+- [x] Natureza reclassificada: comercial, autoral, acadêmico, conceitual, SaaS.
+      Estudo conceitual não aparece como cliente; produto próprio não aparece
+      como trabalho contratado.
+- [x] Oito soluções com página própria, problema, entregas, processo,
+      tecnologias e FAQ.
+- [x] Preços públicos removidos. Teste automatizado falha se um valor em reais
+      voltar ao conteúdo.
+- [x] Indicadores de autoridade com a fonte declarada, atribuídos à experiência
+      do fundador e não à LFF como empresa.
+
+### Páginas públicas
+
+- [x] `/` — hero, autoridade, projetos selecionados, soluções, diferencial,
+      Labs, metodologia, fundador, FAQ e CTA.
+- [x] `/sobre`, `/solucoes`, `/solucoes/[slug]` (8), `/projetos`,
+      `/projetos/[slug]` (15), `/labs`, `/contato`, `/iniciar-projeto`,
+      `/links`, `/privacidade` e 404 própria.
+- [x] Sistema de apresentação de projeto com sete layouts, escolhidos por
+      projeto. As capturas mantêm a identidade original de cada trabalho.
+- [x] Filtros dinâmicos do portfólio por categoria, segmento, natureza e
+      tecnologia.
+
+### Banco e painel
+
+- [x] Schema Prisma para MySQL com 13 entidades, índices e relacionamentos.
+- [x] Migration inicial gerada e aplicada em MySQL 8.0.46.
+- [x] Seed idempotente, verificado em duas execuções seguidas (15 projetos,
+      4 produtos, 4 indicadores, 15 chaves de configuração).
+- [x] Autenticação com scrypt, sessão persistida por hash do token, cookie
+      HttpOnly SameSite=Strict, verificação de origem, limite de taxa por IP e
+      por conta, e auditoria de toda ação.
+- [x] `/admin` com dashboard de dados reais, CRUD de projetos (publicar,
+      despublicar, arquivar, duplicar, reordenar, excluir), produtos, leads com
+      status e observações, exportação CSV, biblioteca de mídia, indicadores e
+      configurações institucionais.
+- [x] **Publicação dinâmica verificada.** Despublicar um projeto derrubou a
+      página para 404, tirou a URL do sitemap (36 → 35) e reduziu a listagem
+      (15 → 14). Republicar devolveu as três coisas. Sem novo build.
+- [x] Alterar o slogan no painel apareceu no rodapé do site público.
+
+### Leads
+
+- [x] Briefing em cinco etapas com progresso, validação por etapa e volta entre
+      etapas.
+- [x] `POST /api/leads` com validação Zod, limite de taxa, campo armadilha e
+      preservação de UTMs, referrer e página de entrada.
+- [x] **Persistência verificada**: envio retornou 201 e o registro apareceu no
+      MySQL com a atribuição (`utmSource=google`, `utmCampaign=institucional`).
+- [x] Sem banco, a API responde 503 com texto honesto e oferece WhatsApp. A
+      confirmação de sucesso só aparece depois da gravação.
+
+### SEO e medição
+
+- [x] Metadata por página, canonical, Open Graph, Twitter Card, sitemap
+      dinâmico (36 URLs), `robots.txt` bloqueando `/admin` e `/api`.
+- [x] Dados estruturados: Organization, WebSite, Service, FAQPage,
+      BreadcrumbList e CreativeWork. Leem as configurações do banco, então uma
+      edição no painel também atualiza o JSON-LD.
+- [x] Imagem de compartilhamento 1200×630 gerada a partir do SVG oficial da
+      marca.
+- [x] Redirecionamentos das URLs antigas.
+- [x] GA4 e GTM carregam só quando o identificador existe no ambiente. Nenhum
+      ID no código.
+- [x] Nove eventos de conversão por `data-track`, com um único ouvinte.
+
+### Qualidade
+
+- [x] 64 testes unitários passando: validação, hash de senha, limite de taxa,
+      utilidades, leitura de imagem e regras de copy.
+- [x] `npm run typecheck` e `npm run lint` limpos.
+- [x] Build de produção verde, 37 rotas.
+
+---
+
+## Em andamento
+
+- [ ] Testes de ponta a ponta com Playwright (navegação pública, briefing,
+      login e CRUD do painel).
+- [ ] Verificação visual nas larguras 375, 390, 768, 1024, 1440 e 1920.
+
+---
+
+## Pendente
+
+### P1
+
+- [ ] **Imagens reais dos produtos do Labs.** Donna, Escopo, OpDate e Controle
+      de Gastos usam hoje a mesma captura do portfólio.
+- [ ] **Aristeu e LFF GovTech Radar.** Citados no briefing, mas sem informação
+      confirmada. Ficaram de fora para não inventar estágio nem
+      funcionalidade. Cadastrar pelo painel quando houver dado real.
+- [ ] **Medição em produção.** Criar as contas GA4 e GTM e preencher
+      `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_GTM_ID`. Nada dispara sem isso.
+- [ ] **Google Search Console.** Cadastrar o domínio e enviar o sitemap.
+- [ ] **CRUD de soluções.** Hoje as oito soluções vivem em
+      `src/content/services.ts`. A página de cada uma é longa e estruturada; um
+      editor exigiria repetir essa estrutura no painel. Avaliar se vale.
+
+### P2
+
+- [ ] **LFF Insights.** As tabelas `Article` e `ArticleCategory` existem no
+      schema, mas não há interface nem rota. `sanitize-html` já está instalado
+      para quando o editor for feito.
+- [ ] **LFF Project Studio.** Captura automatizada depende de Chromium no
+      servidor, o que hospedagem compartilhada normalmente não tem. O caminho
+      definido é um script CLI local (`npm run shots`, ainda não escrito) com o
+      Playwright que já está no projeto.
+- [ ] **Galeria por projeto.** O modelo `ProjectMedia` e a renderização
+      existem, mas o painel ainda não tem a interface de gerenciar a galeria.
+      Hoje só a capa é editável.
+- [ ] **Recorte e posição focal** na biblioteca de mídia.
+- [ ] **Conversão automática para WebP/AVIF** no upload. Hoje o arquivo é
+      gravado como veio; o `next/image` converte na entrega.
+
+---
+
+## Limitações conhecidas
+
+| Limitação | Onde | Impacto |
+| --- | --- | --- |
+| Limite de taxa em memória | `src/lib/rate-limit.ts` | Zera quando o processo reinicia |
+| CSP com `'unsafe-inline'` | `next.config.mjs` | Exigência do runtime do Next; trocar por nonce custaria o cache estático |
+| Sem 2FA | Painel | Senha forte e sessão curta são a proteção atual |
+| Recuperação de senha por script | `npm run db:admin` | Exige acesso ao servidor |
+| `UPLOADS_DIR` precisa ser configurada | Biblioteca de mídia | Sem ela, os arquivos se perdem no deploy. O painel avisa |
+| Nada validado na Hostinger | Deploy | Versão de Node, limites do plano e deploy por Git precisam ser conferidos no hPanel |
+
+---
+
+## Como retomar
+
+1. Leia `ARCHITECTURE.md` para as decisões e a estrutura.
+2. `npm install`, copie `.env.example` para `.env` e preencha.
+3. Sem MySQL à mão, deixe `DATABASE_URL` vazia: o site institucional sobe pelo
+   conteúdo versionado.
+4. Com MySQL: `npm run db:migrate:dev`, `npm run db:seed`, `npm run db:admin`.
+5. `npm run dev`.
+6. Antes de qualquer commit: `npm run typecheck`, `npm run lint`, `npm test` e
+   `npm run build`.
+
+Para subir um MySQL de teste rapidamente:
+
+```powershell
+docker run -d --name lff-mysql-dev -e MYSQL_ROOT_PASSWORD=lffroot -e MYSQL_DATABASE=lff -e MYSQL_USER=lff -e MYSQL_PASSWORD=lffpass -p 3307:3306 mysql:8.0
+```
+
+`prisma migrate dev` precisa de um banco sombra, então rode-o com o usuário
+`root` do contêiner. Em produção, só `prisma migrate deploy`.
