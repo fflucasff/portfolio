@@ -431,7 +431,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
             Continuar
           </Button>
         ) : (
-          <Button type="submit" variant="primary" loading={enviando}>
+          <Button type="submit" variant="primary" loading={enviando} loadingLabel="Enviando...">
             Enviar briefing
           </Button>
         )}

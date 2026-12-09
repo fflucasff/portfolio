@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { Header } from '@/components/site/header'
-import { Footer } from '@/components/site/footer'
 import { Analytics } from '@/components/site/analytics'
 import { env } from '@/lib/env'
-import { jsonLd, organizationSchema, siteUrl, websiteSchema } from '@/lib/seo'
+import { siteUrl } from '@/lib/seo'
 import { siteSettings } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -70,21 +68,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <a className="pular-link t-label" href="#conteudo">
-          Pular para o conteúdo
-        </a>
-        <Header />
-        <main id="conteudo">{children}</main>
-        <Footer />
+        {children}
         <Analytics gaId={env.gaId} gtmId={env.gtmId} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema()) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema()) }}
-        />
       </body>
     </html>
   )

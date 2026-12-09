@@ -42,6 +42,8 @@ type BotaoProps = Comum &
   Omit<ComponentPropsWithoutRef<'button'>, 'children' | 'className'> & {
     href?: undefined
     loading?: boolean
+    /** Rotulo exibido durante o carregamento. Mantem a largura do botao. */
+    loadingLabel?: string
   }
 
 type LinkProps = Comum &
@@ -81,10 +83,21 @@ export function Button(props: BotaoProps | LinkProps) {
     )
   }
 
-  const { loading, variant: _v2, size: _s2, block: _b2, icon: _i2, iconAfter: _a2, children: _c2, className: _cl2, ...rest } = props as BotaoProps
+  const {
+    loading,
+    loadingLabel,
+    variant: _v2,
+    size: _s2,
+    block: _b2,
+    icon: _i2,
+    iconAfter: _a2,
+    children: _c2,
+    className: _cl2,
+    ...rest
+  } = props as BotaoProps
   return (
     <button className={classes} aria-busy={loading || undefined} disabled={loading || rest.disabled} {...rest}>
-      {loading ? 'Enviando...' : (
+      {loading ? (loadingLabel ?? 'Aguarde...') : (
         <>
           {icon}
           {children}

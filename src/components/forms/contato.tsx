@@ -179,7 +179,7 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
       ) : null}
 
       <div>
-        <Button type="submit" variant="primary" size="lg" loading={enviando}>
+        <Button type="submit" variant="primary" size="lg" loading={enviando} loadingLabel="Enviando...">
           Enviar mensagem
         </Button>
       </div>
