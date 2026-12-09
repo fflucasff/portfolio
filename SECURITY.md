@@ -111,9 +111,8 @@ consulta crua é `SELECT 1` no health check, sem entrada do usuário.
   gerado pela aplicação e o script de ativação do reveal, ambos com conteúdo
   fixo.
 - O JSON-LD escapa `<` para `<`, para não fechar a tag `script`.
-- `sanitize-html` está no projeto para o editor de artigos (LFF Insights), que
-  **ainda não foi implementado**. Quando for, todo HTML salvo passa por ele
-  antes de ir ao ar.
+- O editor de artigos (LFF Insights) ainda não foi implementado. Ao criar
+  um fluxo que aceite HTML, valide e sanitize o conteúdo antes de publicá-lo.
 
 ## Cabeçalhos HTTP
 

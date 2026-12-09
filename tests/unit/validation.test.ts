@@ -3,6 +3,7 @@ import {
   briefingSchema,
   caminhoDeMidia,
   contatoSchema,
+  erroDeCampo,
   loginSchema,
   projetoSchema,
   settingsSchema,
@@ -39,11 +40,17 @@ describe('briefingSchema', () => {
   it('exige o aceite da politica de privacidade', () => {
     const r = briefingSchema.safeParse({ ...briefingValido, privacidade: false })
     expect(r.success).toBe(false)
+    if (!r.success) {
+      expect(erroDeCampo(r.error).privacidade).toBe('É preciso concordar com a política de privacidade.')
+    }
   })
 
   it('recusa servico fora da lista', () => {
     const r = briefingSchema.safeParse({ ...briefingValido, servico: 'qualquer-coisa' })
     expect(r.success).toBe(false)
+    if (!r.success) {
+      expect(erroDeCampo(r.error).servico).toBe('Escolha uma solução.')
+    }
   })
 
   it('preserva os parametros de atribuicao', () => {
