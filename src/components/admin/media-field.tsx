@@ -37,7 +37,12 @@ export function MediaField({
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="t-label text-ink-muted">
         {label}
-        {required ? <span className="text-brand-ink"> *</span> : null}
+        {required ? (
+          <span className="text-brand-ink" aria-hidden="true">
+            {' '}
+            *
+          </span>
+        ) : null}
       </label>
 
       <div className="flex gap-3">

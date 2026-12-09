@@ -28,7 +28,15 @@ function Envoltorio({
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="t-label text-ink-muted">
         {label}
-        {obrigatorio ? <span className="text-brand-ink"> *</span> : null}
+        {/* O asterisco e marca visual. Quem usa leitor de tela recebe a
+            obrigatoriedade pelo proprio `required` do controle, e nao ouve
+            "asterisco" no meio do nome do campo. */}
+        {obrigatorio ? (
+          <span className="text-brand-ink" aria-hidden="true">
+            {' '}
+            *
+          </span>
+        ) : null}
       </label>
       {children}
       {dica && !erro ? <p className="t-caption text-ink-faint">{dica}</p> : null}
