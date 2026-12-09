@@ -16,12 +16,15 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  as: Tag = 'div',
 }: {
   children: ReactNode
   delay?: number
   className?: string
+  /** Elemento renderizado. Dentro de `ul`/`ol`, use `li`: lista so aceita item de lista. */
+  as?: 'div' | 'li' | 'article' | 'section'
 }) {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const alvo = ref.current
@@ -49,12 +52,12 @@ export function Reveal({
   }, [])
 
   return (
-    <div
-      ref={ref}
+    <Tag
+      ref={ref as React.Ref<HTMLDivElement & HTMLLIElement>}
       className={cn('lff-reveal', className ?? '')}
       style={delay ? ({ '--reveal-delay': `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
-    </div>
+    </Tag>
   )
 }

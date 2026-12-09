@@ -11,12 +11,17 @@ export function ProjectCard({
   prioridade = false,
   destaque = false,
   className,
+  nivel = 3,
 }: {
   projeto: Project
   prioridade?: boolean
   destaque?: boolean
   className?: string
+  /** Nivel do titulo. Na listagem os cards vem logo abaixo do h1, entao h2. */
+  nivel?: 2 | 3
 }) {
+  const Titulo = nivel === 2 ? 'h2' : 'h3'
+
   return (
     <article className={cn('group flex flex-col', className ?? '')}>
       <Link
@@ -41,7 +46,7 @@ export function ProjectCard({
         </span>
       </div>
 
-      <h3 className={cn('mt-3', destaque ? 't-h2' : 't-h3')}>
+      <Titulo className={cn('mt-3', destaque ? 't-h2' : 't-h3')}>
         <Link
           href={`/projetos/${projeto.slug}`}
           className="inline-flex items-start gap-2 hover:text-brand-ink transition-colors"
@@ -53,7 +58,7 @@ export function ProjectCard({
             aria-hidden="true"
           />
         </Link>
-      </h3>
+      </Titulo>
 
       <p className={cn('mt-3 text-ink-muted max-w-prose-lff', destaque ? 't-lead' : 't-body-sm')}>
         {projeto.resumo}

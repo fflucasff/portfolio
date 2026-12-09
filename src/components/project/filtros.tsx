@@ -143,7 +143,7 @@ export function ProjetosFiltrados({ projetos }: { projetos: Project[] }) {
         ) : (
           <div className="grid gap-x-10 gap-y-20 md:grid-cols-2">
             {filtrados.map((projeto, i) => (
-              <ProjectCard key={projeto.slug} projeto={projeto} prioridade={i < 2} />
+              <ProjectCard key={projeto.slug} projeto={projeto} prioridade={i < 2} nivel={2} />
             ))}
           </div>
         )}

@@ -36,8 +36,12 @@ export default function SolucoesPage() {
         <div className="shell">
           <ul className="flex flex-col">
             {servicos.map((servico, i) => (
-              <Reveal key={servico.slug} delay={Math.min(i, 4) * 0.04}>
-                <li className="border-b border-border-subtle last:border-b-0">
+              <Reveal
+                key={servico.slug}
+                delay={Math.min(i, 4) * 0.04}
+                as="li"
+                className="border-b border-border-subtle last:border-b-0"
+              >
                   <Link
                     href={`/solucoes/${servico.slug}`}
                     data-track="service_view"
@@ -69,7 +73,6 @@ export default function SolucoesPage() {
                       className="hidden text-ink-faint transition-all duration-300 ease-lff group-hover:translate-x-1 group-hover:text-brand-ink md:block"
                     />
                   </Link>
-                </li>
               </Reveal>
             ))}
           </ul>

@@ -100,12 +100,10 @@ export default async function SolucaoPage({ params }: Props) {
           <SectionHeading label="Como o trabalho anda" titulo="Do primeiro contato a evolução." />
           <ol className="mt-14 grid gap-px border border-border-subtle bg-border-subtle md:grid-cols-2 lg:grid-cols-5">
             {servico.processo.map((etapa, i) => (
-              <Reveal key={etapa.titulo} delay={i * 0.05}>
-                <li className="h-full bg-surface-base p-6">
+              <Reveal key={etapa.titulo} delay={i * 0.05} as="li" className="h-full bg-surface-base p-6">
                   <span className="t-label text-brand-ink">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="t-h4 mt-4">{etapa.titulo}</h3>
                   <p className="t-body-sm text-ink-muted mt-2">{etapa.texto}</p>
-                </li>
               </Reveal>
             ))}
           </ol>

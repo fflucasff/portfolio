@@ -18,8 +18,12 @@ export function Metodologia() {
 
           <ol className="flex flex-col">
             {metodologia.map((etapa, i) => (
-              <Reveal key={etapa.chave} delay={i * 0.05}>
-                <li className="grid grid-cols-[auto_1fr] gap-6 border-t border-border-subtle py-8 first:border-t-0 first:pt-0">
+              <Reveal
+                key={etapa.chave}
+                delay={i * 0.05}
+                as="li"
+                className="grid grid-cols-[auto_1fr] gap-6 border-t border-border-subtle py-8 first:border-t-0 first:pt-0"
+              >
                   <span className="font-mono text-[13px] font-medium tracking-[0.1em] text-brand-ink">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -27,7 +31,6 @@ export function Metodologia() {
                     <h3 className="t-h3">{etapa.titulo}</h3>
                     <p className="t-body text-ink-muted mt-3 max-w-prose-lff">{etapa.texto}</p>
                   </div>
-                </li>
               </Reveal>
             ))}
           </ol>

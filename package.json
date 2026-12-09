@@ -21,7 +21,8 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:admin": "tsx scripts/create-admin.ts",
-    "shots": "tsx scripts/capture-screenshots.ts"
+    "shots": "tsx scripts/capture-screenshots.ts",
+    "check:viewports": "node scripts/check-viewports.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

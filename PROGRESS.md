@@ -93,16 +93,43 @@ Branch: `feat/lff-website-3.0`. Nada foi publicado em produção.
 
 - [x] 64 testes unitários passando: validação, hash de senha, limite de taxa,
       utilidades, leitura de imagem e regras de copy.
+- [x] 57 testes de ponta a ponta (Playwright) passando em 1440×900 e 375×812:
+      rotas públicas, navegação, SEO, acessibilidade, briefing de cinco etapas
+      e o ciclo completo de criar, publicar, conferir no site e excluir um
+      projeto pelo painel.
 - [x] `npm run typecheck` e `npm run lint` limpos.
 - [x] Build de produção verde, 37 rotas.
+- [x] **Seis larguras conferidas** (375, 390, 768, 1024, 1440 e 1920) em 12
+      rotas, por `npm run check:viewports`: nenhuma rolagem horizontal, nenhuma
+      imagem quebrada, nenhuma imagem sem `alt` e nenhum erro de console.
+
+### Lighthouse medido
+
+Medições reais, Lighthouse 12 em Chrome headless, build de produção local,
+emulação móvel padrão da ferramenta. **Não são estimativas.**
+
+| Página | Performance | Acessibilidade | Boas práticas | SEO |
+| --- | --- | --- | --- | --- |
+| `/` | 93 | 100 | 100 | 100 |
+| `/projetos` | 99 | 100 | 100 | 100 |
+| `/solucoes/tracking-e-dados` | 96 | 100 | 100 | 100 |
+| `/sobre` | 95 | 100 | 100 | 100 |
+
+Metas do briefing: performance acima de 90, acessibilidade acima de 95, boas
+práticas acima de 95 e SEO acima de 95. Todas atingidas.
+
+Duas correções saíram dessa medição: a animação de entrada quebrava a semântica
+de lista (`<ol>` com `<div>` dentro), e a listagem de projetos pulava de `h1`
+para `h3`.
+
+> Os números acima valem para o servidor local. Em produção, a latência da
+> Hostinger e a rede real mudam a performance. Meça de novo depois do deploy.
 
 ---
 
 ## Em andamento
 
-- [ ] Testes de ponta a ponta com Playwright (navegação pública, briefing,
-      login e CRUD do painel).
-- [ ] Verificação visual nas larguras 375, 390, 768, 1024, 1440 e 1920.
+Nada em andamento. As pendências abaixo não foram iniciadas.
 
 ---
 
