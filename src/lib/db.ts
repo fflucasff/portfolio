@@ -30,7 +30,7 @@ if (!env.isProduction && prisma) {
 export function requireDb(): PrismaClient {
   if (!prisma) {
     throw new Error(
-      'DATABASE_URL nao configurada. Esta operacao exige banco de dados. Veja DEPLOY_HOSTINGER.md.',
+      'DATABASE_URL não configurada. Está operação exige banco de dados. Veja DEPLOY_HOSTINGER.md.',
     )
   }
   return prisma

@@ -16,7 +16,7 @@ export type ProjectStatus = keyof typeof PROJECT_STATUS
 export const PROJECT_NATURE = {
   comercial: 'Projeto comercial',
   autoral: 'Projeto autoral',
-  academico: 'Projeto academico',
+  academico: 'Projeto acadêmico',
   conceitual: 'Estudo conceitual',
   confidencial: 'Projeto confidencial',
   saas: 'Produto SaaS',
@@ -113,7 +113,7 @@ export const PRODUCT_STAGE = {
   conceito: 'Conceito',
   desenvolvimento: 'Em desenvolvimento',
   beta: 'Beta',
-  producao: 'Em producao',
+  producao: 'Em produção',
   pausado: 'Pausado',
 } as const
 export type ProductStage = keyof typeof PRODUCT_STAGE

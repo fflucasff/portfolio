@@ -29,7 +29,7 @@ export function FundadorBloco({ comAcao = true }: { comAcao?: boolean }) {
           </Reveal>
 
           <div>
-            <p className="t-label text-brand-ink mb-8">Quem esta por tras</p>
+            <p className="t-label text-brand-ink mb-8">Quem está por trás</p>
             <h2 id="fundador-titulo" className="t-display-sm">
               {fundador.nome}
             </h2>

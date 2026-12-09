@@ -24,8 +24,8 @@ export async function ProjetosSelecionados() {
       <div className="shell py-24 md:py-32">
         <SectionHeading
           label="Trabalho"
-          titulo={<span id="projetos-titulo">Nao e mockup. Esta no ar.</span>}
-          texto="Abra qualquer projeto e veja funcionando, no celular ou no computador. Prova que da para conferir vale mais do que promessa."
+          titulo={<span id="projetos-titulo">Não e mockup. Está no ar.</span>}
+          texto="Abra qualquer projeto e veja funcionando, no celular ou no computador. Prova que dá para conferir vale mais do que promessa."
           acao={
             <Button href="/projetos" variant="ghost" iconAfter={<ArrowUpRight size={16} aria-hidden="true" />}>
               Ver todos

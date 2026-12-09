@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
  *
  * A identidade Black & Acid Green e da LFF Industries e nao entra na imagem do
  * trabalho apresentado: a captura mantem as cores originais do projeto. A
- * moldura e o fundo sao neutros, e a proporcao e sempre preservada.
+ * moldura e o fundo sao neutros, e a proporção é sempre preservada.
  */
 
 function Moldura({ titulo, url }: { titulo: string; url?: string }) {

@@ -7,25 +7,25 @@ const pilares = [
     chave: 'engenharia',
     titulo: 'Engenharia',
     texto:
-      'Codigo proprio, testado e documentado. Nada de tema comprado, construtor visual ou dependencia que ninguem sabe manter.',
+      'Código próprio, testado e documentado. Nada de tema comprado, construtor visual ou dependência que ninguém sabe manter.',
   },
   {
     chave: 'design',
     titulo: 'Design',
     texto:
-      'Direcao visual aprovada antes de programar. Design system proprio, com contraste, foco e teclado conferidos.',
+      'Direção visual aprovada antes de programar. Design system próprio, com contraste, foco e teclado conferidos.',
   },
   {
     chave: 'dados',
     titulo: 'Dados',
     texto:
-      'Medicao instalada e conferida na versao publicada. Voce sabe de onde veio cada contato, nao so quantos chegaram.',
+      'Medição instalada e conferida na versão publicada. Você sabe de onde veio cada contato, não só quantos chegaram.',
   },
   {
     chave: 'estrategia',
     titulo: 'Estrategia',
     texto:
-      'O escopo comeca pelo problema comercial. Quando a resposta certa nao e o que voce pediu, isso e dito na primeira conversa.',
+      'O escopo começa pelo problema comercial. Quando a resposta certa não é o que você pediu, isso é dito na primeira conversa.',
   },
 ]
 
@@ -36,8 +36,8 @@ export function Diferencial() {
       <div className="shell py-24 md:py-32">
         <SectionHeading
           label="Metodo"
-          titulo={<span id="diferencial-titulo">Quatro competencias que costumam estar em quatro fornecedores.</span>}
-          texto="Na LFF elas acontecem na mesma mesa, com o fundador envolvido do primeiro contato a publicacao."
+          titulo={<span id="diferencial-titulo">Quatro competências que costumam estar em quatro fornecedores.</span>}
+          texto="Na LFF elas acontecem na mesma mesa, com o fundador envolvido do primeiro contato à publicação."
         />
 
         <div className="mt-16 grid gap-px border border-border-subtle bg-border-subtle md:grid-cols-2 lg:grid-cols-4">

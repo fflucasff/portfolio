@@ -5,7 +5,7 @@ const obrigatorio = (min: number, max: number, campo: string) =>
   z
     .string()
     .trim()
-    .min(min, `${campo} e obrigatorio.`)
+    .min(min, `${campo} é obrigatório.`)
     .max(max, `${campo} ficou longo demais.`)
 
 /** Aceita apenas http(s), para nao permitir javascript: nem data: em links. */
@@ -21,7 +21,7 @@ export const urlPublica = z
     } catch {
       return false
     }
-  }, 'Informe um endereco comecando com http:// ou https://.')
+  }, 'Informe um endereço comecando com http:// ou https://.')
 
 /** Caminho interno (/img/...) ou URL http(s). Recusa esquemas perigosos. */
 export const caminhoDeMidia = z
@@ -37,14 +37,14 @@ export const caminhoDeMidia = z
     } catch {
       return false
     }
-  }, 'Informe um caminho interno (/img/...) ou um endereco http(s).')
+  }, 'Informe um caminho interno (/img/...) ou um endereço http(s).')
 
 const whatsappBr = z
   .string()
   .trim()
   .min(10, 'Informe o WhatsApp com DDD.')
   .max(40)
-  .refine((v) => (v.match(/\d/g) ?? []).length >= 10, 'O WhatsApp precisa ter DDD e numero.')
+  .refine((v) => (v.match(/\d/g) ?? []).length >= 10, 'O WhatsApp precisa ter DDD e número.')
 
 // -------------------------------------------------------------- briefing
 
@@ -61,13 +61,13 @@ export const SERVICOS_BRIEFING = [
 
 export const briefingSchema = z.object({
   // Etapa 1
-  servico: z.enum(SERVICOS_BRIEFING, { message: 'Escolha uma solucao.' }),
+  servico: z.enum(SERVICOS_BRIEFING, { message: 'Escolha uma solução.' }),
   // Etapa 2
   empresa: texto(160).optional().default(''),
   segmento: texto(120).optional().default(''),
   siteAtual: urlPublica.optional().default(''),
   // Etapa 3
-  descricao: obrigatorio(20, 4000, 'A descricao do problema'),
+  descricao: obrigatorio(20, 4000, 'A descrição do problema'),
   objetivos: texto(2000).optional().default(''),
   funcionalidades: texto(2000).optional().default(''),
   // Etapa 4
@@ -77,9 +77,9 @@ export const briefingSchema = z.object({
   // Etapa 5
   nome: obrigatorio(2, 160, 'O nome'),
   whatsapp: whatsappBr,
-  email: z.string().trim().email('Informe um e-mail valido.').max(190),
+  email: z.string().trim().email('Informe um e-mail válido.').max(190),
   preferencia: z.enum(['whatsapp', 'email', 'qualquer']).default('whatsapp'),
-  privacidade: z.literal(true, { message: 'E preciso concordar com a politica de privacidade.' }),
+  privacidade: z.literal(true, { message: 'É preciso concordar com a política de privacidade.' }),
   // Antiabuso: campo oculto que humano nao preenche.
   website: z.string().max(0).optional().default(''),
   // Atribuicao
@@ -97,11 +97,11 @@ export type BriefingInput = z.infer<typeof briefingSchema>
 /** Contato curto da pagina /contato. Vira lead com o mesmo tratamento. */
 export const contatoSchema = z.object({
   nome: obrigatorio(2, 160, 'O nome'),
-  email: z.string().trim().email('Informe um e-mail valido.').max(190),
+  email: z.string().trim().email('Informe um e-mail válido.').max(190),
   whatsapp: whatsappBr,
   empresa: texto(160).optional().default(''),
   descricao: obrigatorio(10, 4000, 'A mensagem'),
-  privacidade: z.literal(true, { message: 'E preciso concordar com a politica de privacidade.' }),
+  privacidade: z.literal(true, { message: 'É preciso concordar com a política de privacidade.' }),
   website: z.string().max(0).optional().default(''),
   origemUrl: texto(500).optional().default(''),
   referrer: texto(500).optional().default(''),
@@ -115,7 +115,7 @@ export const contatoSchema = z.object({
 // ----------------------------------------------------------------- login
 
 export const loginSchema = z.object({
-  email: z.string().trim().email('Informe um e-mail valido.').max(190),
+  email: z.string().trim().email('Informe um e-mail válido.').max(190),
   senha: z.string().min(8, 'A senha tem ao menos 8 caracteres.').max(200),
 })
 
@@ -134,16 +134,16 @@ export const projetoSchema = z.object({
   slug: z
     .string()
     .trim()
-    .min(2, 'O slug e obrigatorio.')
+    .min(2, 'O slug é obrigatório.')
     .max(120)
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use apenas letras minusculas, numeros e hifens.'),
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use apenas letras minúsculas, números e hifens.'),
   nome: obrigatorio(2, 160, 'O nome do projeto'),
   cliente: texto(160).optional().default(''),
   segmento: obrigatorio(2, 120, 'O segmento'),
   categoria: obrigatorio(2, 120, 'A categoria'),
   natureza: z.enum(['comercial', 'autoral', 'academico', 'conceitual', 'confidencial', 'saas']),
   status: z.enum(['rascunho', 'publicado', 'arquivado']),
-  ano: z.string().trim().regex(/^\d{4}$/, 'Informe o ano com quatro digitos.'),
+  ano: z.string().trim().regex(/^\d{4}$/, 'Informe o ano com quatro dígitos.'),
   destaque: z.coerce.boolean().default(false),
   ordem: z.coerce.number().int().min(0).max(999).default(100),
   resumo: obrigatorio(10, 400, 'O resumo'),
@@ -159,7 +159,7 @@ export const projetoSchema = z.object({
   url: urlPublica.optional().default(''),
   demoUrl: urlPublica.optional().default(''),
   repoUrl: urlPublica.optional().default(''),
-  capa: caminhoDeMidia.refine((v) => v.length > 0, 'A imagem de capa e obrigatoria.'),
+  capa: caminhoDeMidia.refine((v) => v.length > 0, 'A imagem de capa é obrigatória.'),
   capaAlt: obrigatorio(5, 300, 'O texto alternativo da capa'),
   layout: z.enum([
     'desktop-showcase',
@@ -192,12 +192,12 @@ export const produtoSchema = z.object({
     .trim()
     .min(2)
     .max(120)
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use apenas letras minusculas, numeros e hifens.'),
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use apenas letras minúsculas, números e hifens.'),
   nome: obrigatorio(2, 160, 'O nome'),
   tagline: obrigatorio(5, 300, 'A chamada'),
-  descricao: obrigatorio(10, 4000, 'A descricao'),
+  descricao: obrigatorio(10, 4000, 'A descrição'),
   problema: obrigatorio(10, 2000, 'O problema que resolve'),
-  publico: obrigatorio(3, 300, 'O publico-alvo'),
+  publico: obrigatorio(3, 300, 'O público-alvo'),
   estagio: z.enum(['conceito', 'desenvolvimento', 'beta', 'producao', 'pausado']),
   url: urlPublica.optional().default(''),
   capa: caminhoDeMidia.optional().default(''),
@@ -215,12 +215,12 @@ export const statSchema = z.object({
     .trim()
     .min(2)
     .max(60)
-    .regex(/^[a-z0-9-]+$/, 'Use apenas letras minusculas, numeros e hifens.'),
+    .regex(/^[a-z0-9-]+$/, 'Use apenas letras minúsculas, números e hifens.'),
   prefixo: texto(16).optional().default(''),
   valor: obrigatorio(1, 40, 'O valor'),
   sufixo: texto(24).optional().default(''),
   titulo: obrigatorio(2, 120, 'O titulo'),
-  descricao: obrigatorio(10, 400, 'A descricao, que e a fonte do numero,'),
+  descricao: obrigatorio(10, 400, 'A descrição, que e a fonte do número,'),
   ordem: z.coerce.number().int().min(0).max(999).default(100),
   visivel: z.coerce.boolean().default(true),
 })
@@ -231,17 +231,17 @@ export const settingsSchema = z.object({
   empresaNome: obrigatorio(2, 120, 'O nome da empresa'),
   slogan: obrigatorio(2, 160, 'O slogan'),
   assinatura: obrigatorio(2, 160, 'A assinatura'),
-  descricao: obrigatorio(20, 600, 'A descricao institucional'),
-  email: z.string().trim().email('Informe um e-mail valido.').max(190),
+  descricao: obrigatorio(20, 600, 'A descrição institucional'),
+  email: z.string().trim().email('Informe um e-mail válido.').max(190),
   whatsapp: z
     .string()
     .trim()
-    .regex(/^\d{12,15}$/, 'Informe o numero com codigo do pais e DDD, apenas digitos.'),
+    .regex(/^\d{12,15}$/, 'Informe o número com código do país e DDD, apenas dígitos.'),
   whatsappTexto: obrigatorio(5, 300, 'A mensagem inicial do WhatsApp'),
   cidade: obrigatorio(2, 120, 'A cidade'),
   estado: obrigatorio(2, 2, 'O estado'),
-  pais: obrigatorio(2, 2, 'O pais'),
-  fundadaEm: z.string().trim().regex(/^\d{4}$/, 'Informe o ano com quatro digitos.'),
+  pais: obrigatorio(2, 2, 'O país'),
+  fundadaEm: z.string().trim().regex(/^\d{4}$/, 'Informe o ano com quatro dígitos.'),
   github: urlPublica.optional().default(''),
   linkedin: urlPublica.optional().default(''),
   instagram: urlPublica.optional().default(''),

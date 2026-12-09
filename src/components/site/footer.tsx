@@ -9,9 +9,9 @@ const colunas = [
     links: [
       { href: '/solucoes/websites-e-landing-pages', rotulo: 'Websites e landing pages' },
       { href: '/solucoes/software-personalizado', rotulo: 'Software personalizado' },
-      { href: '/solucoes/automacao-de-processos', rotulo: 'Automacao de processos' },
+      { href: '/solucoes/automacao-de-processos', rotulo: 'Automação de processos' },
       { href: '/solucoes/tracking-e-dados', rotulo: 'Tracking e dados' },
-      { href: '/solucoes', rotulo: 'Todas as solucoes' },
+      { href: '/solucoes', rotulo: 'Todas as soluções' },
     ],
   },
   {
@@ -113,7 +113,7 @@ export async function Footer() {
           </p>
           <div className="flex gap-6">
             <Link href="/privacidade" className="t-caption text-ink-faint hover:text-ink transition-colors">
-              Politica de privacidade
+              Política de privacidade
             </Link>
           </div>
         </div>

@@ -11,7 +11,7 @@ const base =
   'disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap'
 
 const variantes: Record<Variant, string> = {
-  // Um unico preenchimento de marca por tela: este e o lugar dele.
+  // Um unico preenchimento de marca por tela: este é o lugar dele.
   primary:
     'bg-brand text-ink-on-brand hover:bg-brand-hover active:bg-brand-press border border-transparent',
   secondary:

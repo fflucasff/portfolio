@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" data-theme="dark">
       <body>
         <a className="pular-link t-label" href="#conteudo">
-          Pular para o conteudo
+          Pular para o conteúdo
         </a>
         <Header />
         <main id="conteudo">{children}</main>

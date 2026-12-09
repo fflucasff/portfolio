@@ -17,8 +17,8 @@ export async function LabsHome() {
       <div className="shell py-24 md:py-32">
         <SectionHeading
           label="LFF Labs"
-          titulo={<span id="labs-titulo">Produtos que a LFF constroi para si mesma.</span>}
-          texto="Ferramentas que nasceram de um problema proprio e viraram produto. Sao a prova de que a empresa constroi tecnologia, e nao apenas atende pedido."
+          titulo={<span id="labs-titulo">Produtos que a LFF constrói para si mesma.</span>}
+          texto="Ferramentas que nasceram de um problema próprio e viraram produto. São a prova de que a empresa constrói tecnologia, e não apenas atende pedido."
           acao={
             <Button href="/labs" variant="ghost" iconAfter={<ArrowUpRight size={16} aria-hidden="true" />}>
               Conhecer o Labs

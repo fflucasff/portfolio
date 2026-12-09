@@ -11,7 +11,7 @@ export const revalidate = 300
 export const metadata: Metadata = metadataDePagina({
   titulo: 'Contato',
   descricao:
-    'Fale com a LFF Industries por WhatsApp, e-mail ou formulario. Resposta em ate um dia util, direto com quem toca o projeto.',
+    'Fale com a LFF Industries por WhatsApp, e-mail ou formulário. Resposta em até um dia útil, direto com quem toca o projeto.',
   caminho: '/contato',
 })
 
@@ -26,10 +26,10 @@ export default async function ContatoPage() {
           <div>
             <p className="t-label text-brand-ink mb-8">Contato</p>
             <h1 className="t-display-md max-w-[16ch]">
-              Conte o problema. Em um dia util voce sabe o caminho.
+              Conte o problema. Em um dia útil você sabe o caminho.
             </h1>
             <p className="t-lead text-ink-muted mt-6 max-w-prose-lff">
-              Quem responde e quem vai tocar o projeto. Nenhum intermediario, nenhum formulario que
+              Quem responde é quem vai tocar o projeto. Nenhum intermediário, nenhum formulário que
               some.
             </p>
 
@@ -69,7 +69,7 @@ export default async function ContatoPage() {
               <div className="flex items-start gap-3">
                 <Github size={18} className="mt-0.5 shrink-0 text-ink-faint" aria-hidden="true" />
                 <div>
-                  <dt className="t-label text-ink-faint">Codigo aberto</dt>
+                  <dt className="t-label text-ink-faint">Código aberto</dt>
                   <dd className="t-body-sm">
                     <a href={settings.github} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-brand-ink">
                       {settings.github.replace('https://', '')}

@@ -22,15 +22,15 @@ export function Analytics({ gaId, gtmId }: { gaId?: string; gtmId?: string }) {
       const nome = alvo.dataset.track
       if (!nome || !validos.has(nome)) return
 
-      const parametros: Record<string, string> = {}
+      const extras: Record<string, string> = {}
       for (const [chave, valor] of Object.entries(alvo.dataset)) {
         if (chave === 'track' || !valor) continue
         if (chave.startsWith('track')) {
           const limpo = chave.slice(5).toLowerCase()
-          if (limpo) parametros[limpo] = valor
+          if (limpo) extras[limpo] = valor
         }
       }
-      track(nome as Evento, parametros)
+      track(nome as Evento, extras)
     }
 
     document.addEventListener('click', aoClicar)

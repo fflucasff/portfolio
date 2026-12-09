@@ -29,7 +29,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const projeto = await getProject(slug)
-  if (!projeto) return { title: 'Projeto nao encontrado' }
+  if (!projeto) return { title: 'Projeto não encontrado' }
   return metadataDePagina({
     titulo: projeto.seoTitle ?? `${projeto.nome} | ${projeto.segmento}`,
     descricao: projeto.seoDescription ?? projeto.resumo,
@@ -64,7 +64,7 @@ export default async function ProjetoPage({ params }: Props) {
         <section className="border-b border-border-subtle">
           <div className="shell py-20 md:py-28">
             <nav aria-label="Trilha" className="t-caption text-ink-faint mb-10 flex flex-wrap gap-2">
-              <Link href="/" className="hover:text-ink">Inicio</Link>
+              <Link href="/" className="hover:text-ink">Início</Link>
               <span aria-hidden="true">/</span>
               <Link href="/projetos" className="hover:text-ink">Projetos</Link>
               <span aria-hidden="true">/</span>
@@ -99,12 +99,12 @@ export default async function ProjetoPage({ params }: Props) {
                 ) : null}
                 {projeto.demoUrl ? (
                   <Button href={projeto.demoUrl} variant="secondary">
-                    Ver demonstracao
+                    Ver demonstração
                   </Button>
                 ) : null}
                 {projeto.repoUrl ? (
                   <Button href={projeto.repoUrl} variant="ghost" icon={<Code2 size={16} aria-hidden="true" />}>
-                    Ver o codigo
+                    Ver o código
                   </Button>
                 ) : null}
               </div>
@@ -126,14 +126,14 @@ export default async function ProjetoPage({ params }: Props) {
                 <Bloco titulo="Participacao" texto={projeto.participacao} />
                 <Bloco titulo="Problema" texto={projeto.problema} />
                 <Bloco titulo="Solucao" texto={projeto.solucao} />
-                <Bloco titulo="Decisao de design" texto={projeto.decisao} />
-                <Bloco titulo="Resultado tecnico" texto={projeto.resultado} />
+                <Bloco titulo="Decisão de design" texto={projeto.decisao} />
+                <Bloco titulo="Resultado técnico" texto={projeto.resultado} />
                 <Bloco titulo="Descricao" texto={projeto.descricao} />
               </div>
 
               <aside className="lg:sticky lg:top-28 lg:self-start">
                 <div className="border border-border-subtle bg-surface p-6">
-                  <p className="t-label text-ink-faint mb-5">Ficha tecnica</p>
+                  <p className="t-label text-ink-faint mb-5">Ficha técnica</p>
                   <dl className="flex flex-col gap-4">
                     <div>
                       <dt className="t-caption text-ink-faint">Natureza</dt>
@@ -244,7 +244,7 @@ export default async function ProjetoPage({ params }: Props) {
 
       <CtaBanner
         titulo="Quer um projeto assim para a sua empresa?"
-        texto="Conte o problema que precisa resolver. A LFF devolve o recorte, o caminho e o que e preciso decidir antes de comecar."
+        texto="Conte o problema que precisa resolver. A LFF devolve o recorte, o caminho e o que é preciso decidir antes de começar."
       />
 
       <script

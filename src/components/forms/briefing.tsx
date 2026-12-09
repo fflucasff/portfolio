@@ -9,13 +9,13 @@ import { capturarAtribuicao, track } from '@/lib/tracking'
 import { cn } from '@/lib/utils'
 
 const SOLUCOES = [
-  { valor: 'website', rotulo: 'Website', texto: 'Site institucional, portfolio ou presenca digital completa.' },
-  { valor: 'landing-page', rotulo: 'Landing page', texto: 'Uma pagina com uma acao so: chamar, agendar ou comprar.' },
-  { valor: 'sistema', rotulo: 'Sistema personalizado', texto: 'Quando a planilha ja nao da conta da operacao.' },
+  { valor: 'website', rotulo: 'Website', texto: 'Site institucional, portfólio ou presenca digital completa.' },
+  { valor: 'landing-page', rotulo: 'Landing page', texto: 'Uma página com uma ação só: chamar, agendar ou comprar.' },
+  { valor: 'sistema', rotulo: 'Sistema personalizado', texto: 'Quando a planilha já não dá conta da operação.' },
   { valor: 'automacao', rotulo: 'Automacao', texto: 'Trabalho repetido que pode acontecer sozinho.' },
-  { valor: 'inteligencia-artificial', rotulo: 'Inteligencia artificial', texto: 'Leitura, classificacao ou redacao repetitiva.' },
-  { valor: 'tracking', rotulo: 'Tracking', texto: 'Medicao, atribuicao e eventos que chegam inteiros.' },
-  { valor: 'infraestrutura', rotulo: 'Infraestrutura', texto: 'Dominio, e-mail, SSL, backup e monitoramento.' },
+  { valor: 'inteligencia-artificial', rotulo: 'Inteligência artificial', texto: 'Leitura, classificação ou redação repetitiva.' },
+  { valor: 'tracking', rotulo: 'Tracking', texto: 'Medição, atribuição e eventos que chegam inteiros.' },
+  { valor: 'infraestrutura', rotulo: 'Infraestrutura', texto: 'Domínio, e-mail, SSL, backup e monitoramento.' },
   { valor: 'outro', rotulo: 'Outro', texto: 'Descreva, e a LFF diz qual frente resolve.' },
 ] as const
 
@@ -72,7 +72,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
   /** Validacao da etapa no cliente. O servidor valida tudo de novo. */
   function validarEtapa(indice: number): boolean {
     const novos: Campos = {}
-    if (indice === 0 && !valores.servico) novos.servico = 'Escolha uma solucao para continuar.'
+    if (indice === 0 && !valores.servico) novos.servico = 'Escolha uma solução para continuar.'
     if (indice === 2) {
       if (valores.descricao.trim().length < 20) {
         novos.descricao = 'Conte um pouco mais: ao menos 20 caracteres.'
@@ -83,8 +83,8 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
       if ((valores.whatsapp.match(/\d/g) ?? []).length < 10) {
         novos.whatsapp = 'Informe o WhatsApp com DDD.'
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email)) novos.email = 'Informe um e-mail valido.'
-      if (!valores.privacidade) novos.privacidade = 'E preciso concordar com a politica de privacidade.'
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email)) novos.email = 'Informe um e-mail válido.'
+      if (!valores.privacidade) novos.privacidade = 'É preciso concordar com a política de privacidade.'
     }
     setErros(novos)
     return Object.keys(novos).length === 0
@@ -120,7 +120,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
 
       if (!resposta.ok || !dados.ok) {
         if (dados.campos) setErros(dados.campos)
-        setErroGeral(dados.erro ?? 'Nao foi possivel enviar agora.')
+        setErroGeral(dados.erro ?? 'Não foi possível enviar agora.')
         return
       }
 
@@ -128,7 +128,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
       setEnviado(true)
       window.scrollTo({ top: document.getElementById('briefing')?.offsetTop ?? 0, behavior: 'smooth' })
     } catch {
-      setErroGeral('Falha de conexao. Chame no WhatsApp que a conversa comeca na hora.')
+      setErroGeral('Falha de conexão. Chame no WhatsApp que a conversa começa na hora.')
     } finally {
       setEnviando(false)
     }
@@ -142,7 +142,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
         </span>
         <h2 className="t-h2 mt-6">Briefing recebido.</h2>
         <p className="t-body text-ink-muted mt-4 mx-auto max-w-prose-lff">
-          O registro esta gravado. A LFF responde em ate um dia util pelo canal que voce escolheu,
+          O registro está gravado. A LFF responde em até um dia útil pelo canal que você escolheu,
           com o recorte do projeto e os pontos que ainda precisam ser decididos.
         </p>
         <div className="mt-8 flex justify-center">
@@ -186,7 +186,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
       <div className="p-6 md:p-10">
         {/* Armadilha para envio automatizado. Invisivel e fora da ordem de foco. */}
         <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-          <label htmlFor="website-hp">Nao preencha este campo</label>
+          <label htmlFor="website-hp">Não preencha este campo</label>
           <input
             id="website-hp"
             name="website"
@@ -199,9 +199,9 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
 
         {etapa === 0 ? (
           <fieldset>
-            <legend className="t-h2 mb-3">Qual solucao voce procura?</legend>
+            <legend className="t-h2 mb-3">Qual solução você procura?</legend>
             <p className="t-body-sm text-ink-muted mb-8">
-              Se nao souber, escolha a mais proxima. O recorte certo aparece na conversa.
+              Se não souber, escolha a mais próxima. O recorte certo aparece na conversa.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {SOLUCOES.map((opcao) => {
@@ -251,7 +251,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
             />
             <Input
               label="Segmento"
-              dica="Ex.: clinica odontologica, e-commerce de moda, industria."
+              dica="Ex.: clínica odontológica, e-commerce de moda, indústria."
               value={valores.segmento}
               onChange={(e) => definir('segmento', e.target.value)}
             />
@@ -278,7 +278,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
               value={valores.descricao}
               onChange={(e) => definir('descricao', e.target.value)}
               erro={erros.descricao}
-              dica="Escreva como voce contaria para um colega. Detalhe ajuda mais do que formalidade."
+              dica="Escreva como você contaria para um colega. Detalhe ajuda mais do que formalidade."
             />
             <Textarea
               label="Objetivos"
@@ -292,7 +292,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
               rows={4}
               value={valores.funcionalidades}
               onChange={(e) => definir('funcionalidades', e.target.value)}
-              dica="Opcional. Liste o que ja sabe que precisa existir."
+              dica="Opcional. Liste o que já sabe que precisa existir."
             />
           </fieldset>
         ) : null}
@@ -301,8 +301,8 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
           <fieldset className="flex flex-col gap-6">
             <legend className="t-h2 mb-3">Investimento e prazo</legend>
             <p className="t-body-sm text-ink-muted -mt-4">
-              A LFF nao trabalha com tabela. Estas respostas servem para recortar o escopo no
-              tamanho certo, e sao opcionais.
+              A LFF não trabalha com tabela. Estas respostas servem para recortar o escopo no
+              tamanho certo, e são opcionais.
             </p>
             <Select
               label="Faixa de investimento"
@@ -310,7 +310,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
               onChange={(e) => definir('orcamento', e.target.value)}
             >
               <option value="">Prefiro conversar antes</option>
-              <option value="ate-5k">Ate R$ 5.000</option>
+              <option value="ate-5k">Até R$ 5.000</option>
               <option value="5k-15k">R$ 5.000 a R$ 15.000</option>
               <option value="15k-40k">R$ 15.000 a R$ 40.000</option>
               <option value="acima-40k">Acima de R$ 40.000</option>
@@ -321,21 +321,21 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
               value={valores.prazo}
               onChange={(e) => definir('prazo', e.target.value)}
             >
-              <option value="">Ainda nao defini</option>
-              <option value="ate-30-dias">Ate 30 dias</option>
+              <option value="">Ainda não defini</option>
+              <option value="ate-30-dias">Até 30 dias</option>
               <option value="1-3-meses">De 1 a 3 meses</option>
               <option value="3-6-meses">De 3 a 6 meses</option>
               <option value="sem-pressa">Sem data fechada</option>
             </Select>
             <Select
-              label="Nivel de urgencia"
+              label="Nível de urgência"
               value={valores.urgencia}
               onChange={(e) => definir('urgencia', e.target.value)}
             >
-              <option value="">Nao se aplica</option>
-              <option value="explorando">So explorando</option>
-              <option value="planejando">Planejando para os proximos meses</option>
-              <option value="decidido">Decidido, quero comecar</option>
+              <option value="">Não se aplica</option>
+              <option value="explorando">Só explorando</option>
+              <option value="planejando">Planejando para os próximos meses</option>
+              <option value="decidido">Decidido, quero começar</option>
               <option value="urgente">Urgente, tem prazo externo</option>
             </Select>
           </fieldset>
@@ -343,7 +343,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
 
         {etapa === 4 ? (
           <fieldset className="flex flex-col gap-6">
-            <legend className="t-h2 mb-3">Como a LFF fala com voce</legend>
+            <legend className="t-h2 mb-3">Como a LFF fala com você</legend>
             <Input
               label="Nome"
               required
@@ -387,7 +387,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
                 <>
                   Li e concordo com a{' '}
                   <a href="/privacidade" className="underline hover:text-ink">
-                    politica de privacidade
+                    política de privacidade
                   </a>
                   .
                 </>
@@ -400,7 +400,7 @@ export function BriefingForm({ whatsappHref }: { whatsappHref: string }) {
         ) : null}
 
         {erroGeral ? (
-          <Alert tone="danger" className="mt-8" titulo="Nao deu para enviar">
+          <Alert tone="danger" className="mt-8" titulo="Não deu para enviar">
             {erroGeral}{' '}
             <a href={whatsappHref} className="underline" target="_blank" rel="noopener noreferrer">
               Falar no WhatsApp

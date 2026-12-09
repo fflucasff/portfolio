@@ -6,7 +6,7 @@ import type { Stat as StatTipo } from '@/lib/types'
 /**
  * Indicador de autoridade.
  *
- * O valor chega formatado. A contagem so acontece quando o valor e um numero
+ * O valor chega formatado. A contagem so acontece quando o valor é um número
  * inteiro e quando a pessoa nao pediu menos movimento ao sistema.
  */
 export function StatBloco({ stat, indice }: { stat: StatTipo; indice: number }) {
@@ -77,7 +77,7 @@ export function StatBloco({ stat, indice }: { stat: StatTipo; indice: number }) 
         {stat.sufixo}
       </p>
       <p className="t-h5 uppercase tracking-[0.12em] text-ink">{stat.titulo}</p>
-      {/* Nenhum numero sem fonte: a descricao e a origem do dado. */}
+      {/* Nenhum numero sem fonte: a descrição é a origem do dado. */}
       <p className="t-caption text-ink-faint max-w-[34ch]">{stat.descricao}</p>
     </div>
   )

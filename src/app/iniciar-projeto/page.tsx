@@ -7,14 +7,14 @@ import { breadcrumbSchema, jsonLd, metadataDePagina } from '@/lib/seo'
 export const metadata: Metadata = metadataDePagina({
   titulo: 'Iniciar um projeto',
   descricao:
-    'Conte o seu desafio em cinco etapas. A LFF Industries responde em ate um dia util com o recorte do projeto e uma proposta personalizada.',
+    'Conte o seu desafio em cinco etapas. A LFF Industries responde em até um dia útil com o recorte do projeto e uma proposta personalizada.',
   caminho: '/iniciar-projeto',
 })
 
 const garantias = [
-  'Resposta em ate um dia util.',
-  'Escopo, prazo e investimento por escrito antes de comecar.',
-  'Se o que voce precisa nao for o que pediu, isso e dito na primeira conversa.',
+  'Resposta em até um dia útil.',
+  'Escopo, prazo e investimento por escrito antes de começar.',
+  'Se o que você precisa não for o que pediu, isso é dito na primeira conversa.',
 ]
 
 export default async function IniciarProjetoPage() {
@@ -28,7 +28,7 @@ export default async function IniciarProjetoPage() {
           <p className="t-label text-brand-ink mb-8">Briefing</p>
           <h1 className="t-display-lg max-w-[18ch]">Conte o seu desafio.</h1>
           <p className="t-lead text-ink-muted mt-8 max-w-prose-lff">
-            Cinco etapas curtas. Quanto mais especifico o problema, mais util e a resposta que
+            Cinco etapas curtas. Quanto mais específico o problema, mais útil é a resposta que
             volta.
           </p>
           <ul className="mt-10 flex flex-col gap-3">

@@ -5,19 +5,19 @@ export const siteSettings: SiteSettings = {
   slogan: 'Build what comes next.',
   assinatura: 'Engineering. Technology. Innovation.',
   descricao:
-    'Engenharia de software, automacao e inteligencia aplicadas aos negocios. A LFF Industries constroi websites, sistemas, plataformas e medicao para empresas que precisam de tecnologia propria.',
+    'Engenharia de software, automação e inteligência aplicadas aos negócios. A LFF Industries constrói websites, sistemas, plataformas e medição para empresas que precisam de tecnologia própria.',
   email: 'lff.industries@gmail.com',
   whatsapp: '5535991623621',
-  whatsappTexto: 'Ola, vim pelo site da LFF Industries e quero conversar sobre um projeto.',
-  cidade: 'Santa Rita do Sapucai',
+  whatsappTexto: 'Olá, vim pelo site da LFF Industries e quero conversar sobre um projeto.',
+  cidade: 'Santa Rita do Sapucaí',
   estado: 'MG',
   pais: 'BR',
   fundadaEm: '2025',
   github: 'https://github.com/fflucasff',
   linkedin: 'https://linkedin.com/in/lucasff-dev',
-  seoTitle: 'LFF Industries | Engenharia de software, automacao e IA',
+  seoTitle: 'LFF Industries | Engenharia de software, automação e IA',
   seoDescription:
-    'Websites, sistemas sob medida, automacao, inteligencia artificial e tracking. A LFF Industries constroi tecnologia propria para empresas em crescimento.',
+    'Websites, sistemas sob medida, automação, inteligência artificial e tracking. A LFF Industries constrói tecnologia própria para empresas em crescimento.',
 }
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lffindustries.com'
@@ -42,7 +42,7 @@ export const stats: Stat[] = [
     sufixo: '+',
     titulo: 'Projetos desenvolvidos',
     descricao:
-      'Experiencia profissional acumulada do fundador, dentro e fora da LFF Industries, incluindo operacoes privadas sob confidencialidade.',
+      'Experiência profissional acumulada do fundador, dentro e fora da LFF Industries, incluindo operações privadas sob confidencialidade.',
     ordem: 1,
     visivel: true,
   },
@@ -50,10 +50,10 @@ export const stats: Stat[] = [
     chave: 'faturamento',
     prefixo: '',
     valor: '6+',
-    sufixo: ' digitos',
+    sufixo: ' dígitos',
     titulo: 'Em faturamento rastreado',
     descricao:
-      'Volume somado de operacoes de midia medidas e atribuidas pelo fundador, em BRL e USD. Nao e faturamento da LFF Industries.',
+      'Volume somado de operações de mídia medidas e atribuídas pelo fundador, em BRL e USD. Não e faturamento da LFF Industries.',
     ordem: 2,
     visivel: true,
   },
@@ -62,7 +62,7 @@ export const stats: Stat[] = [
     prefixo: '',
     valor: '100',
     sufixo: '%',
-    titulo: 'Codigo proprio',
+    titulo: 'Código próprio',
     descricao: 'Nenhum projeto entregue sobre tema comprado ou construtor visual.',
     ordem: 3,
     visivel: true,
@@ -72,8 +72,8 @@ export const stats: Stat[] = [
     prefixo: '',
     valor: 'Por escrito',
     sufixo: '',
-    titulo: 'Antes de comecar',
-    descricao: 'Escopo, prazo e investimento definidos e registrados antes da primeira linha de codigo.',
+    titulo: 'Antes de começar',
+    descricao: 'Escopo, prazo e investimento definidos e registrados antes da primeira linha de código.',
     ordem: 4,
     visivel: true,
   },
@@ -83,42 +83,42 @@ export const faq: FaqItem[] = [
   {
     pergunta: 'Quanto custa um projeto?',
     resposta:
-      'Nao ha tabela. Cada projeto tem escopo, complexidade e requisitos diferentes, e um numero solto antes de entender o problema costuma estar errado nas duas direcoes. Voce recebe uma proposta personalizada, com escopo, prazo e investimento por escrito, antes de comecar.',
+      'Não há tabela. Cada projeto tem escopo, complexidade e requisitos diferentes, e um número solto antes de entender o problema costuma estar errado nas duas direções. Você recebe uma proposta personalizada, com escopo, prazo e investimento por escrito, antes de começar.',
   },
   {
-    pergunta: 'E se eu nao gostar do visual?',
+    pergunta: 'E se eu não gostar do visual?',
     resposta:
-      'Voce aprova a direcao visual antes de qualquer linha de codigo. Se nao estiver bom, ajusta ali, quando mudar ainda e barato, e nao depois do site pronto.',
+      'Você aprova a direção visual antes de qualquer linha de código. Se não estiver bom, ajusta ali, quando mudar ainda é barato, e não depois do site pronto.',
   },
   {
     pergunta: 'Preciso escrever os textos?',
     resposta:
-      'Nao. A LFF escreve com voce a partir de uma conversa. Voce revisa e aprova, sem precisar sentar para redigir nada.',
+      'Não. A LFF escreve com você a partir de uma conversa. Você revisa e aprova, sem precisar sentar para redigir nada.',
   },
   {
     pergunta: 'Quanto tempo leva?',
     resposta:
-      'Depende do escopo. O prazo e definido por escrito na proposta, antes do inicio, e acompanhado durante a construcao num endereco de teste que fica visivel para voce.',
+      'Depende do escopo. O prazo e definido por escrito na proposta, antes do início, e acompanhado durante a construção num endereço de teste que fica visível para você.',
   },
   {
     pergunta: 'Vou saber de onde vem os meus clientes?',
     resposta:
-      'Sim. Todo site sai com a medicao configurada e conferida no ar: voce sabe quantas pessoas entraram e quantas chamaram no WhatsApp.',
+      'Sim. Todo site sai com a medição configurada e conferida no ar: você sabe quantas pessoas entraram e quantas chamaram no WhatsApp.',
   },
   {
-    pergunta: 'Ja tenho um site. Vale refazer?',
+    pergunta: 'Já tenho um site. Vale refazer?',
     resposta:
-      'As vezes nao. Se o problema for so um ajuste ou a medicao, a LFF diz isso logo na primeira conversa, em vez de vender um site novo.',
+      'Às vezes não. Se o problema for só um ajuste ou a medição, a LFF diz isso logo na primeira conversa, em vez de vender um site novo.',
   },
   {
-    pergunta: 'A LFF atende agencia?',
+    pergunta: 'A LFF atende agência?',
     resposta:
-      'Sim, em white label, principalmente em tracking e desenvolvimento. Voce entrega para o seu cliente, a LFF constroi e confere nos bastidores.',
+      'Sim, em white label, principalmente em tracking e desenvolvimento. Você entrega para o seu cliente, a LFF constrói e confere nos bastidores.',
   },
   {
-    pergunta: 'O codigo fica comigo?',
+    pergunta: 'O código fica comigo?',
     resposta:
-      'Sim. O codigo e a base de dados do projeto sao de quem contratou, com a documentacao necessaria para outra equipe assumir.',
+      'Sim. O código e a base de dados do projeto são de quem contratou, com a documentação necessária para outra equipe assumir.',
   },
 ]
 
@@ -127,31 +127,31 @@ export const metodologia = [
     chave: 'discovery',
     titulo: 'Discovery',
     texto:
-      'Voce conta o objetivo comercial e a LFF levanta o que ainda falta decidir. Nesta etapa aparece se o que voce precisa e mesmo o que voce pediu.',
+      'Você conta o objetivo comercial e a LFF levanta o que ainda falta decidir. Nesta etapa aparece se o que você precisa e mesmo o que você pediu.',
   },
   {
     chave: 'strategy',
     titulo: 'Strategy',
     texto:
-      'Escopo, prazo e investimento por escrito. O que fica de fora e listado com a mesma clareza do que entra.',
+      'Escopo, prazo e investimento por escrito. O que fica de fora é listado com a mesma clareza do que entra.',
   },
   {
     chave: 'design',
     titulo: 'Design',
     texto:
-      'A direcao visual e aprovada antes de programar, enquanto mudar ainda e barato.',
+      'A direção visual e aprovada antes de programar, enquanto mudar ainda é barato.',
   },
   {
     chave: 'development',
     titulo: 'Development',
     texto:
-      'Construcao com o progresso visivel num endereco de teste, e nao em apresentacao de slide.',
+      'Construção com o progresso visível num endereço de teste, e não em apresentação de slide.',
   },
   {
     chave: 'launch',
     titulo: 'Launch & Evolution',
     texto:
-      'Publicacao, teste em varias larguras, conferencia da medicao no ar e acompanhamento depois do uso real.',
+      'Publicação, teste em várias larguras, conferência da medição no ar e acompanhamento depois do uso real.',
   },
 ]
 
@@ -161,10 +161,10 @@ export const fundador = {
   retrato: '/img/fundador.jpg',
   retratoAlt: 'Retrato de Lucas Figueiredo Fernandes',
   paragrafos: [
-    'Lucas Figueiredo Fernandes fundou a LFF Industries em Santa Rita do Sapucai, no Sul de Minas, para entregar tecnologia aplicada a problemas comerciais e operacionais de empresas.',
-    'Antes da LFF, trabalhou com tracking e performance em operacoes de midia digital. E dali que vem o cuidado com medicao: um projeto da LFF nao e entregue sem saber de onde vem cada contato.',
-    'Quando o projeto pede, a LFF reune colaboradores contratados por projeto, em design, conteudo e desenvolvimento, para ganhar prazo sem perder o padrao de entrega.',
-    'Todo projeto tem o fundador envolvido do primeiro contato a publicacao. Na pratica isso significa conversa direta, escopo escrito antes de qualquer linha de codigo e, se o que voce precisa nao for o que voce pediu, isso e dito logo no comeco.',
+    'Lucas Figueiredo Fernandes fundou a LFF Industries em Santa Rita do Sapucaí, no Sul de Minas, para entregar tecnologia aplicada a problemas comerciais e operacionais de empresas.',
+    'Antes da LFF, trabalhou com tracking e performance em operações de mídia digital. É dali que vem o cuidado com medição: um projeto da LFF não e entregue sem saber de onde vem cada contato.',
+    'Quando o projeto pede, a LFF reúne colaboradores contratados por projeto, em design, conteúdo e desenvolvimento, para ganhar prazo sem perder o padrão de entrega.',
+    'Todo projeto tem o fundador envolvido do primeiro contato à publicação. Na prática isso significa conversa direta, escopo escrito antes de qualquer linha de código e, se o que você precisa não for o que você pediu, isso é dito logo no começo.',
   ],
 }
 
@@ -179,11 +179,11 @@ export const products: Product[] = [
   {
     slug: 'donna',
     nome: 'Donna',
-    tagline: 'Secretaria virtual para quem trabalha por conta propria.',
+    tagline: 'Secretária virtual para quem trabalha por conta própria.',
     descricao:
-      'Plataforma de organizacao de rotina com cadastro, autenticacao e painel em producao. A arquitetura esta preparada para automacoes.',
-    problema: 'Profissionais autonomos organizam agenda e tarefas sem ferramenta propria.',
-    publico: 'Profissionais autonomos e pequenos prestadores de servico.',
+      'Plataforma de organização de rotina com cadastro, autenticação e painel em produção. A arquitetura está preparada para automações.',
+    problema: 'Profissionais autônomos organizam agenda e tarefas sem ferramenta própria.',
+    publico: 'Profissionais autônomos e pequenos prestadores de serviço.',
     estagio: 'beta',
     url: 'https://donna-secretaria-virtual.vercel.app/register',
     capa: '/img/projetos/donna.jpg',
@@ -195,12 +195,12 @@ export const products: Product[] = [
   {
     slug: 'escopo',
     nome: 'Escopo',
-    tagline: 'Propostas comerciais com o documento pronto aparecendo enquanto voce preenche.',
+    tagline: 'Propostas comerciais com o documento pronto aparecendo enquanto você preenche.',
     descricao:
-      'Formulario de um lado, folha A4 do outro. O que aparece na tela e o que sai na impressao. Propostas ficam salvas no aparelho, com exportacao em JSON e 12 testes automatizados cobrindo arredondamento e entrada invalida.',
+      'Formulário de um lado, folha A4 do outro. O que aparece na tela é o que sai na impressão. Propostas ficam salvas no aparelho, com exportação em JSON e 12 testes automatizados cobrindo arredondamento e entrada inválida.',
     problema:
-      'Quem presta servico por conta propria manda orcamento por mensagem ou em planilha improvisada, soma errado e perde trabalho.',
-    publico: 'Prestadores de servico e pequenos estudios.',
+      'Quem presta serviço por conta própria manda orçamento por mensagem ou em planilha improvisada, soma errado e perde trabalho.',
+    publico: 'Prestadores de serviço e pequenos estúdios.',
     estagio: 'producao',
     url: 'https://fflucasff.github.io/escopo-propostas/',
     capa: '/img/projetos/escopo.jpg',
@@ -214,24 +214,24 @@ export const products: Product[] = [
     nome: 'OpDate',
     tagline: 'Sugere lugares para um encontro e deixa o casal escolher junto.',
     descricao:
-      'Filtros por tipo de programa, ocasiao, orcamento e distancia, com um modo em que as duas pessoas avaliam separadamente ate coincidirem.',
-    problema: 'A conversa sobre onde ir trava porque ninguem quer decidir sozinho.',
+      'Filtros por tipo de programa, ocasião, orçamento e distância, com um modo em que as duas pessoas avaliam separadamente até coincidirem.',
+    problema: 'A conversa sobre onde ir trava porque ninguém quer decidir sozinho.',
     publico: 'Casais.',
     estagio: 'producao',
     url: 'https://fflucasff.github.io/OPDate/',
     capa: '/img/projetos/opdate.jpg',
-    capaAlt: 'Tela do OpDate com sugestoes de lugares',
-    tecnologias: ['React', 'Filtros dinamicos'],
+    capaAlt: 'Tela do OpDate com sugestões de lugares',
+    tecnologias: ['React', 'Filtros dinâmicos'],
     ordem: 3,
     publicado: true,
   },
   {
     slug: 'controle-de-gastos',
     nome: 'Controle de Gastos',
-    tagline: 'Controle de gastos com categorias e graficos, sem criar conta.',
+    tagline: 'Controle de gastos com categorias e gráficos, sem criar conta.',
     descricao:
-      'Uso imediato, sem cadastro, com categorizacao na hora, graficos por categoria e exportacao em CSV. Os dados ficam no navegador de quem usa.',
-    problema: 'Planilha de financas exige montagem e manutencao que quase ninguem faz.',
+      'Uso imediato, sem cadastro, com categorização na hora, gráficos por categoria e exportação em CSV. Os dados ficam no navegador de quem usa.',
+    problema: 'Planilha de finanças exige montagem e manutenção que quase ninguém faz.',
     publico: 'Pessoas que querem acompanhar gastos sem abrir conta em lugar nenhum.',
     estagio: 'producao',
     url: 'https://fflucasff.github.io/Controle-de-Gastos/',
@@ -258,6 +258,6 @@ export const stackTecnologico = [
   },
   {
     grupo: 'Infraestrutura',
-    itens: ['Hostinger', 'Cloudflare', 'Git e GitHub', 'Dominio e SSL', 'Backup e monitoramento'],
+    itens: ['Hostinger', 'Cloudflare', 'Git e GitHub', 'Domínio e SSL', 'Backup e monitoramento'],
   },
 ]

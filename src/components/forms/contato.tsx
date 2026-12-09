@@ -41,10 +41,10 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
     evento.preventDefault()
     const novos: Record<string, string> = {}
     if (valores.nome.trim().length < 2) novos.nome = 'Informe o seu nome.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email)) novos.email = 'Informe um e-mail valido.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email)) novos.email = 'Informe um e-mail válido.'
     if ((valores.whatsapp.match(/\d/g) ?? []).length < 10) novos.whatsapp = 'Informe o WhatsApp com DDD.'
     if (valores.descricao.trim().length < 10) novos.descricao = 'Escreva ao menos uma frase.'
-    if (!valores.privacidade) novos.privacidade = 'E preciso concordar com a politica de privacidade.'
+    if (!valores.privacidade) novos.privacidade = 'É preciso concordar com a política de privacidade.'
     setErros(novos)
     if (Object.keys(novos).length > 0) return
 
@@ -61,14 +61,14 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
 
       if (!resposta.ok || !dados.ok) {
         if (dados.campos) setErros(dados.campos)
-        setErroGeral(dados.erro ?? 'Nao foi possivel enviar agora.')
+        setErroGeral(dados.erro ?? 'Não foi possível enviar agora.')
         return
       }
 
       track('lead_created', { origem: 'contato' })
       setEnviado(true)
     } catch {
-      setErroGeral('Falha de conexao. Chame no WhatsApp que a conversa comeca na hora.')
+      setErroGeral('Falha de conexão. Chame no WhatsApp que a conversa começa na hora.')
     } finally {
       setEnviando(false)
     }
@@ -82,7 +82,7 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
         </span>
         <h2 className="t-h2 mt-5">Mensagem registrada.</h2>
         <p className="t-body text-ink-muted mt-3">
-          A LFF responde em ate um dia util. Se quiser adiantar, o WhatsApp esta aberto.
+          A LFF responde em até um dia útil. Se quiser adiantar, o WhatsApp está aberto.
         </p>
         <Button
           href={whatsappHref}
@@ -99,7 +99,7 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
   return (
     <form onSubmit={enviar} noValidate className="flex flex-col gap-6">
       <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label htmlFor="contato-hp">Nao preencha este campo</label>
+        <label htmlFor="contato-hp">Não preencha este campo</label>
         <input
           id="contato-hp"
           tabIndex={-1}
@@ -151,14 +151,14 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
         value={valores.descricao}
         onChange={(e) => definir('descricao', e.target.value)}
         erro={erros.descricao}
-        dica="Pode mandar o link do site atual, um print ou so a ideia solta."
+        dica="Pode mandar o link do site atual, um print ou só a ideia solta."
       />
       <Checkbox
         label={
           <>
             Li e concordo com a{' '}
             <a href="/privacidade" className="underline hover:text-ink">
-              politica de privacidade
+              política de privacidade
             </a>
             .
           </>
@@ -169,7 +169,7 @@ export function ContatoForm({ whatsappHref }: { whatsappHref: string }) {
       />
 
       {erroGeral ? (
-        <Alert tone="danger" titulo="Nao deu para enviar">
+        <Alert tone="danger" titulo="Não deu para enviar">
           {erroGeral}{' '}
           <a href={whatsappHref} className="underline" target="_blank" rel="noopener noreferrer">
             Falar no WhatsApp

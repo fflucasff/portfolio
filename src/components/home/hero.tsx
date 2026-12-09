@@ -7,7 +7,7 @@ import { siteSettings } from '@/content/site'
  * Primeira dobra.
  *
  * Composicao assimetrica: tipografia de grande escala a esquerda, malha
- * tecnica e simbolo a direita. O unico verde solido da tela e o CTA primario.
+ * tecnica e simbolo a direita. O único verde sólido da tela é o CTA primário.
  */
 export function Hero() {
   return (
@@ -27,15 +27,15 @@ export function Hero() {
           </p>
 
           <h1 className="t-display-xl">
-            O futuro nao acontece.
+            O futuro não acontece.
             <br />
-            <span className="text-ink-muted">Nos o</span> construimos.
+            <span className="text-ink-muted">Nós o</span> construímos.
           </h1>
 
           <p className="t-lead text-ink-muted mt-8 max-w-prose-lff">
-            Engenharia de software, automacao e inteligencia aplicadas aos negocios. A LFF
-            Industries constroi a tecnologia que a sua empresa usa para crescer, do site que
-            converte ao sistema que sustenta a operacao.
+            Engenharia de software, automação e inteligência aplicadas aos negócios. A LFF
+            Industries constrói a tecnologia que a sua empresa usa para crescer, do site que
+            converte ao sistema que sustenta a operação.
           </p>
 
           <div className="mt-12 flex flex-col gap-4 sm:flex-row">
@@ -48,13 +48,13 @@ export function Hero() {
               Iniciar um projeto
             </Button>
             <Button href="/solucoes" variant="secondary" size="lg">
-              Explorar nossas solucoes
+              Explorar nossas soluções
             </Button>
           </div>
 
           <p className="t-caption text-ink-faint mt-8 flex items-center gap-2">
             <ArrowDown size={14} aria-hidden="true" />
-            Resposta no mesmo dia util. Sem compromisso.
+            Resposta no mesmo dia útil. Sem compromisso.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export function Hero() {
               100 x 100
             </span>
             <span className="absolute -top-7 right-0 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">
-              traco 22 / canal 18
+              traço 22 / canal 18
             </span>
           </div>
         </div>

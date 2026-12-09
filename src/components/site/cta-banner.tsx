@@ -5,8 +5,8 @@ import { whatsappUrl } from '@/content/site'
 
 /** Bloco de conversao de fim de pagina. Um unico preenchimento de marca. */
 export async function CtaBanner({
-  titulo = 'Vamos construir o proximo capitulo da sua empresa?',
-  texto = 'Conte o desafio. Em um dia util voce sabe se da, como a LFF resolveria e qual e o caminho ate la.',
+  titulo = 'Vamos construir o próximo capítulo da sua empresa?',
+  texto = 'Conte o desafio. Em um dia útil você sabe se dá, como a LFF resolveria e qual é o caminho até lá.',
   botao = 'Iniciar um projeto',
 }: {
   titulo?: string
@@ -25,7 +25,7 @@ export async function CtaBanner({
       />
       <div className="shell relative py-24 md:py-32">
         <div className="max-w-[18ch]">
-          <p className="t-label text-brand-ink mb-6">Proximo passo</p>
+          <p className="t-label text-brand-ink mb-6">Próximo passo</p>
           <h2 className="t-display-md">{titulo}</h2>
         </div>
         <p className="t-lead text-ink-muted mt-8 max-w-prose-lff">{texto}</p>

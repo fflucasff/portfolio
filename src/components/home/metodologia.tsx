@@ -12,7 +12,7 @@ export function Metodologia() {
             <SectionHeading
               label="Como o projeto anda"
               titulo={<span id="metodo-titulo">Cinco etapas, e nenhuma surpresa no meio.</span>}
-              texto="Voce sabe onde o projeto esta em qualquer momento, porque cada etapa termina em algo que da para ver."
+              texto="Você sabe onde o projeto está em qualquer momento, porque cada etapa termina em algo que da para ver."
             />
           </div>
 

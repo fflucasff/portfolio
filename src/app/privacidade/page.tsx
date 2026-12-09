@@ -5,7 +5,7 @@ import { metadataDePagina } from '@/lib/seo'
 export const revalidate = 3600
 
 export const metadata: Metadata = metadataDePagina({
-  titulo: 'Politica de privacidade',
+  titulo: 'Política de privacidade',
   descricao:
     'Como a LFF Industries coleta, usa e protege os dados enviados pelo site, e como exercer os direitos previstos na LGPD.',
   caminho: '/privacidade',
@@ -13,71 +13,71 @@ export const metadata: Metadata = metadataDePagina({
 
 export default async function PrivacidadePage() {
   const settings = await getSettings()
-  const atualizacao = '9 de dezembro de 2026'
+  const revisao = '9 de dezembro de 2026'
 
   const secoes: { titulo: string; paragrafos: string[]; lista?: string[] }[] = [
     {
       titulo: 'Quem trata os seus dados',
       paragrafos: [
-        `A ${settings.empresaNome}, sediada em ${settings.cidade}, ${settings.estado}, e a responsavel pelo tratamento dos dados coletados neste site. O contato para qualquer assunto de privacidade e ${settings.email}.`,
+        `A ${settings.empresaNome}, sediada em ${settings.cidade}, ${settings.estado}, é a responsável pelo tratamento dos dados coletados neste site. O contato para qualquer assunto de privacidade é ${settings.email}.`,
       ],
     },
     {
-      titulo: 'Quais dados sao coletados',
+      titulo: 'Quais dados são coletados',
       paragrafos: [
-        'O site coleta apenas o que voce envia de forma ativa e o minimo necessario para entender como as pessoas chegam ate aqui.',
+        'O site coleta apenas o que você envia de forma ativa e o mínimo necessário para entender como as pessoas chegam até aqui.',
       ],
       lista: [
-        'Dados que voce preenche no briefing ou no formulario de contato: nome, e-mail, WhatsApp, empresa, segmento, site atual, descricao do projeto, objetivos, funcionalidades, faixa de investimento, prazo e urgencia.',
-        'Origem da visita: endereco da pagina de entrada, site de referencia e parametros de campanha (utm_source, utm_medium, utm_campaign, utm_term e utm_content).',
-        'Endereco IP, usado apenas para limitar envios automatizados abusivos.',
-        'Dados de navegacao agregados, quando as ferramentas de medicao estiverem ativas.',
+        'Dados que você preenche no briefing ou no formulário de contato: nome, e-mail, WhatsApp, empresa, segmento, site atual, descrição do projeto, objetivos, funcionalidades, faixa de investimento, prazo e urgência.',
+        'Origem da visita: endereço da página de entrada, site de referência e parâmetros de campanha (utm_source, utm_medium, utm_campaign, utm_term e utm_content).',
+        'Endereço IP, usado apenas para limitar envios automatizados abusivos.',
+        'Dados de navegação agregados, quando as ferramentas de medição estiverem ativas.',
       ],
     },
     {
-      titulo: 'Por que esses dados sao usados',
+      titulo: 'Por que esses dados são usados',
       paragrafos: [
-        'Os dados do formulario sao usados para responder ao seu contato, montar uma proposta e conduzir a relacao comercial. A base legal e o seu consentimento e, depois do inicio do projeto, a execucao do contrato.',
-        'Os dados de origem e navegacao sao usados para entender quais canais trazem contatos e para melhorar o site. A base legal e o legitimo interesse, limitado ao minimo necessario.',
+        'Os dados do formulário são usados para responder ao seu contato, montar uma proposta e conduzir a relação comercial. A base legal é o seu consentimento e, depois do início do projeto, a execução do contrato.',
+        'Os dados de origem e navegação são usados para entender quais canais trazem contatos e para melhorar o site. A base legal é o legítimo interesse, limitado ao mínimo necessário.',
       ],
     },
     {
-      titulo: 'Com quem os dados sao compartilhados',
+      titulo: 'Com quem os dados são compartilhados',
       paragrafos: [
-        'Os dados do formulario ficam no banco de dados do proprio site, hospedado em servidor contratado pela LFF Industries. Eles nao sao vendidos nem cedidos para terceiros.',
-        'Quando as ferramentas de medicao estiverem ativas, dados agregados de navegacao sao processados pelo Google (Analytics e Tag Manager). Nenhum dado de formulario e enviado para plataformas de anuncio.',
+        'Os dados do formulário ficam no banco de dados do próprio site, hospedado em servidor contratado pela LFF Industries. Eles não são vendidos nem cedidos para terceiros.',
+        'Quando as ferramentas de medição estiverem ativas, dados agregados de navegação são processados pelo Google (Analytics e Tag Manager). Nenhum dado de formulário é enviado para plataformas de anúncio.',
       ],
     },
     {
       titulo: 'Por quanto tempo os dados ficam guardados',
       paragrafos: [
-        'Contatos que nao evoluem para projeto sao mantidos por ate 24 meses, para que a conversa possa ser retomada. Dados de clientes seguem o prazo legal aplicavel a documentos fiscais e contratuais. Voce pode pedir a exclusao antes disso.',
+        'Contatos que não evoluem para projeto são mantidos por até 24 meses, para que a conversa possa ser retomada. Dados de clientes seguem o prazo legal aplicável a documentos fiscais e contratuais. Você pode pedir a exclusão antes disso.',
       ],
     },
     {
-      titulo: 'Cookies e medicao',
+      titulo: 'Cookies e medição',
       paragrafos: [
-        'O site nao usa cookies de publicidade. Os parametros de campanha ficam guardados apenas na sessao do seu navegador, e somem quando voce fecha a aba.',
-        'Ferramentas de medicao so sao carregadas quando estiverem configuradas pela LFF Industries. Enquanto nao estiverem, nenhum script de terceiro e executado nesta pagina.',
+        'O site não usa cookies de publicidade. Os parâmetros de campanha ficam guardados apenas na sessão do seu navegador, e somem quando você fecha a aba.',
+        'Ferramentas de medição só são carregadas quando estiverem configuradas pela LFF Industries. Enquanto não estiverem, nenhum script de terceiro é executado nesta página.',
       ],
     },
     {
       titulo: 'Seus direitos',
       paragrafos: [
-        'A Lei Geral de Protecao de Dados garante a voce o direito de confirmar o tratamento, acessar os dados, corrigir dados incompletos ou desatualizados, pedir anonimizacao ou exclusao, revogar o consentimento e solicitar a portabilidade.',
-        `Para exercer qualquer um desses direitos, escreva para ${settings.email}. A resposta sai em ate 15 dias.`,
+        'A Lei Geral de Proteção de Dados garante a você o direito de confirmar o tratamento, acessar os dados, corrigir dados incompletos ou desatualizados, pedir anonimização ou exclusão, revogar o consentimento e solicitar a portabilidade.',
+        `Para exercer qualquer um desses direitos, escreva para ${settings.email}. A resposta sai em até 15 dias.`,
       ],
     },
     {
       titulo: 'Seguranca',
       paragrafos: [
-        'O site e servido sob HTTPS. O acesso administrativo exige autenticacao, usa sessoes com cookies HttpOnly e registra as acoes realizadas. Senhas nunca sao armazenadas em texto, e os formularios tem validacao no servidor e limite de envio por endereco.',
+        'O site é servido sob HTTPS. O acesso administrativo exige autenticação, usa sessões com cookies HttpOnly e registra as ações realizadas. Senhas nunca são armazenadas em texto, e os formulários têm validação no servidor e limite de envio por endereço.',
       ],
     },
     {
-      titulo: 'Mudancas nesta politica',
+      titulo: 'Mudanças nesta política',
       paragrafos: [
-        `Esta politica pode ser atualizada quando o site mudar. A data da ultima revisao esta sempre no topo desta pagina. Revisao atual: ${atualizacao}.`,
+        `Esta política pode ser atualizada quando o site mudar. A data da última revisão está sempre no topo desta página. Revisão atual: ${revisao}.`,
       ],
     },
   ]
@@ -86,8 +86,8 @@ export default async function PrivacidadePage() {
     <section className="border-b border-border-subtle">
       <div className="shell max-w-shell-narrow py-24 md:py-32">
         <p className="t-label text-brand-ink mb-8">Privacidade</p>
-        <h1 className="t-display-md">Politica de privacidade</h1>
-        <p className="t-caption text-ink-faint mt-4 font-mono">Atualizada em {atualizacao}</p>
+        <h1 className="t-display-md">Política de privacidade</h1>
+        <p className="t-caption text-ink-faint mt-4 font-mono">Atualizada em {revisao}</p>
 
         <div className="mt-16 flex flex-col gap-12">
           {secoes.map((secao) => (

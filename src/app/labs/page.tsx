@@ -15,7 +15,7 @@ export const revalidate = 300
 export const metadata: Metadata = metadataDePagina({
   titulo: 'LFF Labs',
   descricao:
-    'Produtos autorais e ferramentas construidas pela LFF Industries: Donna, Escopo, OpDate e Controle de Gastos.',
+    'Produtos autorais e ferramentas construídas pela LFF Industries: Donna, Escopo, OpDate e Controle de Gastos.',
   caminho: '/labs',
 })
 
@@ -28,10 +28,10 @@ export default async function LabsPage() {
         <div className="absolute inset-0 grid-tecnico opacity-40" aria-hidden="true" />
         <div className="shell relative py-24 md:py-32">
           <p className="t-label text-brand-ink mb-8">LFF Labs</p>
-          <h1 className="t-display-lg max-w-[20ch]">Produtos que nasceram de um problema proprio.</h1>
+          <h1 className="t-display-lg max-w-[20ch]">Produtos que nasceram de um problema próprio.</h1>
           <p className="t-lead text-ink-muted mt-8 max-w-prose-lff">
-            Toda ferramenta aqui foi construida porque a LFF precisava dela. O estagio de cada uma
-            esta declarado: nada aparece como pronto antes de estar.
+            Toda ferramenta aqui foi construída porque a LFF precisava dela. O estágio de cada uma
+            está declarado: nada aparece como pronto antes de estar.
           </p>
         </div>
       </section>
@@ -132,7 +132,7 @@ export default async function LabsPage() {
 
       <CtaBanner
         titulo="Tem um produto para tirar do papel?"
-        texto="A LFF constroi produto proprio. Isso significa que ja passou pelas decisoes que voce vai precisar tomar."
+        texto="A LFF constrói produto próprio. Isso significa que já passou pelas decisões que você vai precisar tomar."
         botao="Apresentar a ideia"
       />
 

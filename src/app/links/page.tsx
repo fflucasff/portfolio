@@ -10,7 +10,7 @@ export const revalidate = 300
 
 export const metadata: Metadata = metadataDePagina({
   titulo: 'Links',
-  descricao: 'Central de links da LFF Industries: WhatsApp, e-mail, projetos, solucoes e redes.',
+  descricao: 'Central de links da LFF Industries: WhatsApp, e-mail, projetos, soluções e redes.',
   caminho: '/links',
 })
 
@@ -21,7 +21,7 @@ export default async function LinksPage() {
     {
       href: whatsappUrl(settings.whatsappTexto),
       rotulo: 'Falar no WhatsApp',
-      texto: 'Resposta no mesmo dia util',
+      texto: 'Resposta no mesmo dia útil',
       icone: <MessageCircle size={18} aria-hidden="true" />,
       externo: true,
       track: 'whatsapp_click',
@@ -36,7 +36,7 @@ export default async function LinksPage() {
     {
       href: '/projetos',
       rotulo: 'Ver projetos',
-      texto: 'Portfolio completo, tudo no ar',
+      texto: 'Portfólio completo, tudo no ar',
       icone: <ArrowUpRight size={18} aria-hidden="true" />,
       externo: false,
     },
@@ -65,7 +65,7 @@ export default async function LinksPage() {
     {
       href: settings.github,
       rotulo: 'GitHub',
-      texto: 'Codigo publico',
+      texto: 'Código público',
       icone: <Github size={18} aria-hidden="true" />,
       externo: true,
     },

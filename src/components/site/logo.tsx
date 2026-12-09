@@ -3,7 +3,7 @@ import Link from 'next/link'
 /**
  * Marca da LFF Industries.
  *
- * O arquivo e sempre `<img>`: o simbolo nao herda cor e nunca recebe filtro,
+ * O arquivo é sempre `<img>`: o simbolo nao herda cor e nunca recebe filtro,
  * currentColor ou mix-blend-mode. Em fundo escuro usa-se a versao acid; em
  * fundo claro, a preta.
  */
@@ -53,7 +53,7 @@ export function Assinatura({
 
 export function MarcaLink({ className }: { className?: string }) {
   return (
-    <Link href="/" className={className} aria-label="LFF Industries, pagina inicial">
+    <Link href="/" className={className} aria-label="LFF Industries, página inicial">
       <Assinatura largura={158} />
     </Link>
   )

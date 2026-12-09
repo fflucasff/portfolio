@@ -9,7 +9,7 @@ export const revalidate = 300
 export const metadata: Metadata = metadataDePagina({
   titulo: 'Projetos',
   descricao:
-    'Portfolio da LFF Industries: sites de cliente, produtos autorais e estudos conceituais. Todos no ar, com o caso tecnico de cada um.',
+    'Portfólio da LFF Industries: sites de cliente, produtos autorais e estudos conceituais. Todos no ar, com o caso técnico de cada um.',
   caminho: '/projetos',
 })
 
@@ -21,10 +21,10 @@ export default async function ProjetosPage() {
       <section className="border-b border-border-subtle">
         <div className="shell py-24 md:py-32">
           <p className="t-label text-brand-ink mb-8">Projetos</p>
-          <h1 className="t-display-lg max-w-[18ch]">Trabalho que da para abrir e conferir.</h1>
+          <h1 className="t-display-lg max-w-[18ch]">Trabalho que dá para abrir e conferir.</h1>
           <p className="t-lead text-ink-muted mt-8 max-w-prose-lff">
             Projetos de cliente, produtos autorais e estudos conceituais, cada um com a natureza
-            declarada. Nenhum estudo aparece como cliente, e nenhum produto proprio aparece como
+            declarada. Nenhum estudo aparece como cliente, e nenhum produto próprio aparece como
             trabalho contratado.
           </p>
         </div>

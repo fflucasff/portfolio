@@ -24,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const servico = getService(slug)
-  if (!servico) return { title: 'Solucao nao encontrada' }
+  if (!servico) return { title: 'Solução não encontrada' }
   return metadataDePagina({
     titulo: servico.nome,
     descricao: servico.resumo,
@@ -45,9 +45,9 @@ export default async function SolucaoPage({ params }: Props) {
         <div className="absolute inset-0 grid-tecnico opacity-40" aria-hidden="true" />
         <div className="shell relative py-24 md:py-32">
           <nav aria-label="Trilha" className="t-caption text-ink-faint mb-8 flex flex-wrap gap-2">
-            <Link href="/" className="hover:text-ink">Inicio</Link>
+            <Link href="/" className="hover:text-ink">Início</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/solucoes" className="hover:text-ink">Solucoes</Link>
+            <Link href="/solucoes" className="hover:text-ink">Soluções</Link>
             <span aria-hidden="true">/</span>
             <span className="text-ink-muted">{servico.nome}</span>
           </nav>
@@ -82,7 +82,7 @@ export default async function SolucaoPage({ params }: Props) {
           </div>
 
           <div>
-            <p className="t-label text-ink-faint mb-8">O que e entregue</p>
+            <p className="t-label text-ink-faint mb-8">O que é entregue</p>
             <ul className="flex flex-col gap-4">
               {servico.entregas.map((item) => (
                 <li key={item} className="grid grid-cols-[auto_1fr] gap-4">
@@ -97,7 +97,7 @@ export default async function SolucaoPage({ params }: Props) {
 
       <section className="border-b border-border-subtle">
         <div className="shell py-24">
-          <SectionHeading label="Como o trabalho anda" titulo="Do primeiro contato a evolucao." />
+          <SectionHeading label="Como o trabalho anda" titulo="Do primeiro contato a evolução." />
           <ol className="mt-14 grid gap-px border border-border-subtle bg-border-subtle md:grid-cols-2 lg:grid-cols-5">
             {servico.processo.map((etapa, i) => (
               <Reveal key={etapa.titulo} delay={i * 0.05}>
@@ -146,7 +146,7 @@ export default async function SolucaoPage({ params }: Props) {
 
       <section className="border-b border-border-subtle">
         <div className="shell py-20">
-          <p className="t-label text-ink-faint mb-8">Outras solucoes</p>
+          <p className="t-label text-ink-faint mb-8">Outras soluções</p>
           <div className="grid gap-px border border-border-subtle bg-border-subtle md:grid-cols-3">
             {outros.map((outro) => (
               <a

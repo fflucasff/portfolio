@@ -137,8 +137,8 @@ export function ProjetosFiltrados({ projetos }: { projetos: Project[] }) {
       <div className="shell py-20">
         {filtrados.length === 0 ? (
           <EmptyState
-            titulo="Nenhum projeto com essa combinacao"
-            texto="Tente remover um dos filtros. Todos os projetos continuam acessiveis na lista completa."
+            titulo="Nenhum projeto com essa combinação"
+            texto="Tente remover um dos filtros. Todos os projetos continuam acessíveis na lista completa."
           />
         ) : (
           <div className="grid gap-x-10 gap-y-20 md:grid-cols-2">

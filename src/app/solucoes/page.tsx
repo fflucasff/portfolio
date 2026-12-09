@@ -10,7 +10,7 @@ import { breadcrumbSchema, jsonLd, metadataDePagina } from '@/lib/seo'
 export const metadata: Metadata = metadataDePagina({
   titulo: 'Solucoes',
   descricao:
-    'Websites, software personalizado, plataformas SaaS, automacao, inteligencia artificial, tracking, integracoes e infraestrutura. Oito frentes da LFF Industries.',
+    'Websites, software personalizado, plataformas SaaS, automação, inteligência artificial, tracking, integrações e infraestrutura. Oito frentes da LFF Industries.',
   caminho: '/solucoes',
 })
 
@@ -21,12 +21,12 @@ export default function SolucoesPage() {
     <>
       <section className="border-b border-border-subtle">
         <div className="shell py-24 md:py-32">
-          <p className="t-label text-brand-ink mb-8">Solucoes</p>
+          <p className="t-label text-brand-ink mb-8">Soluções</p>
           <h1 className="t-display-lg max-w-[20ch]">
-            Tecnologia construida para o problema, nao para o catalogo.
+            Tecnologia construída para o problema, não para o catalogo.
           </h1>
           <p className="t-lead text-ink-muted mt-8 max-w-prose-lff">
-            A LFF Industries trabalha em oito frentes. A maioria dos projetos combina duas ou tres
+            A LFF Industries trabalha em oito frentes. A maioria dos projetos combina duas ou três
             delas, e o recorte certo aparece na primeira conversa.
           </p>
         </div>
@@ -80,8 +80,8 @@ export default function SolucoesPage() {
         <div className="shell py-20">
           <SectionHeading
             label="Como combinar"
-            titulo="Nao sabe qual frente resolve o seu caso?"
-            texto="Descreva o problema no briefing. A LFF devolve o recorte, dizendo inclusive o que nao vale a pena fazer agora."
+            titulo="Não sabe qual frente resolve o seu caso?"
+            texto="Descreva o problema no briefing. A LFF devolve o recorte, dizendo inclusive o que não vale a pena fazer agora."
           />
         </div>
       </section>

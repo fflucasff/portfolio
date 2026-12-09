@@ -51,7 +51,7 @@ export function Header() {
       <div className="shell flex h-[76px] items-center justify-between gap-6">
         <MarcaLink className="shrink-0" />
 
-        <nav aria-label="Navegacao principal" className="hidden lg:flex items-center gap-8">
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-8">
           {navegacao.map((item) => {
             const ativo = pathname === item.href || pathname.startsWith(`${item.href}/`)
             return (
@@ -93,7 +93,7 @@ export function Header() {
         hidden={!aberto}
         className="lg:hidden border-t border-border-subtle bg-surface-base"
       >
-        <nav aria-label="Navegacao principal" className="shell flex flex-col py-6">
+        <nav aria-label="Navegação principal" className="shell flex flex-col py-6">
           {navegacao.map((item) => (
             <Link
               key={item.href}

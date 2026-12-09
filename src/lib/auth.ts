@@ -147,7 +147,7 @@ export function sessionCookieOptions(expiraEm: Date) {
  * Protecao contra CSRF por verificacao de origem.
  *
  * O cookie de sessao e `SameSite=Strict`, o que ja barra o envio em navegacao
- * de terceiros. Esta checagem e a segunda camada, para requisicoes vindas de
+ * de terceiros. Esta checagem é a segunda camada, para requisicoes vindas de
  * clientes que ignorem SameSite.
  */
 export async function assertSameOrigin(): Promise<void> {

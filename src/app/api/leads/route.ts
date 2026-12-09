@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 /**
  * Recebimento de lead, pelo briefing ou pelo formulario curto de contato.
  *
- * A resposta de sucesso so e enviada depois que o registro existe no banco.
+ * A resposta de sucesso só é enviada depois que o registro existe no banco.
  * Sem banco configurado, a rota recusa com 503 e a interface oferece WhatsApp.
  */
 export async function POST(request: Request) {
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   try {
     corpo = await request.json()
   } catch {
-    return NextResponse.json({ ok: false, erro: 'Requisicao invalida.' }, { status: 400 })
+    return NextResponse.json({ ok: false, erro: 'Requisição inválida.' }, { status: 400 })
   }
 
   const origem = (corpo as { origemFormulario?: string } | null)?.origemFormulario
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         { status: 422 },
       )
     }
-    return NextResponse.json({ ok: false, erro: 'Requisicao invalida.' }, { status: 400 })
+    return NextResponse.json({ ok: false, erro: 'Requisição inválida.' }, { status: 400 })
   }
 
   // Campo oculto preenchido indica envio automatizado. Responde 200 sem gravar,
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         erro:
-          'O envio pelo site esta temporariamente indisponivel. Chame no WhatsApp que a conversa comeca na hora.',
+          'O envio pelo site está temporariamente indisponível. Chame no WhatsApp que a conversa começa na hora.',
         indisponivel: true,
       },
       { status: 503 },
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        erro: 'Nao foi possivel registrar agora. Chame no WhatsApp que a conversa comeca na hora.',
+        erro: 'Não foi possível registrar agora. Chame no WhatsApp que a conversa começa na hora.',
       },
       { status: 500 },
     )

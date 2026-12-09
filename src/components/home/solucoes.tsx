@@ -36,8 +36,8 @@ export function Solucoes() {
       <div className="shell py-24 md:py-32">
         <SectionHeading
           label="Solucoes"
-          titulo={<span id="solucoes-titulo">Oito frentes. A maioria dos projetos combina duas ou tres.</span>}
-          texto="Cada frente tem pagina propria, com o problema que resolve, o que e entregue e como o trabalho anda."
+          titulo={<span id="solucoes-titulo">Oito frentes. A maioria dos projetos combina duas ou três.</span>}
+          texto="Cada frente tem página própria, com o problema que resolve, o que é entregue e como o trabalho anda."
         />
 
         <div className="mt-16 grid gap-px border border-border-subtle bg-border-subtle sm:grid-cols-2 lg:grid-cols-3">
@@ -63,7 +63,7 @@ export function Solucoes() {
                     <p className="t-body-sm text-ink-muted mt-3 max-w-prose-lff">{servico.resumo}</p>
                   </div>
                   <span className="t-label inline-flex items-center gap-2 text-ink-faint transition-colors group-hover:text-brand-ink">
-                    Ver solucao
+                    Ver solução
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </span>
                 </Link>
