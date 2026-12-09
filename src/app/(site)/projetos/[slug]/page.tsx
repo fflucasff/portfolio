@@ -8,7 +8,7 @@ import { Reveal } from '@/components/site/reveal'
 import { CtaBanner } from '@/components/site/cta-banner'
 import { ProjectShowcase } from '@/components/project/showcase'
 import { ProjectCard } from '@/components/project/project-card'
-import { getProject, getProjects, getRelatedProjects } from '@/lib/content'
+import { getProject, getRelatedProjects } from '@/lib/content'
 import { PROJECT_NATURE } from '@/lib/types'
 import {
   breadcrumbSchema,
@@ -18,13 +18,6 @@ import {
 } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
-
-export const revalidate = 300
-
-export async function generateStaticParams() {
-  const projetos = await getProjects()
-  return projetos.map((p) => ({ slug: p.slug }))
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params

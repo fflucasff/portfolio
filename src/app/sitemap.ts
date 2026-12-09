@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getProducts, getProjects, getServices } from '@/lib/content'
 import { siteUrl } from '@/lib/seo'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const agora = new Date()

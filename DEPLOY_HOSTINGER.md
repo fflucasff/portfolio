@@ -3,12 +3,8 @@
 Guia operacional da LFF Industries 3.0 na Hostinger Unlimited, com aplicação
 Node.js e banco MySQL.
 
-> **Antes de tudo.** Nada aqui foi executado na conta da Hostinger durante o
-> desenvolvimento. Os passos seguem a documentação do hPanel e o comportamento
-> padrão de uma aplicação Node.js. Os pontos que **precisam ser conferidos na
-> sua conta** estão marcados com **[verificar]** — se algum deles não existir no
-> seu plano, a seção "Se algo não existir no plano" no fim do documento diz o
-> que fazer.
+O [registro de progresso](PROGRESS.md) reúne as verificações feitas na
+Hostinger. Os pontos marcados com **[verificar]** dependem do plano.
 
 ---
 
@@ -67,16 +63,12 @@ servidor. **[verificar]** se o painel indicar outro host, use o que ele mostrar.
 
 ## 4. Conectar o repositório GitHub
 
-1. hPanel → *Avançado → Git*.
+1. hPanel → site Node.js → *Implantações*.
 2. **Repositório**: `https://github.com/fflucasff/portfolio`.
-3. **Branch**: `main` (publique só depois de validar `feat/lff-website-3.0`).
+3. **Branch**: `feat/lff-website-3.0`, conectada ao deploy atual.
 4. **Diretório**: a mesma raiz da aplicação do passo 3.
-5. Depois de criar, copie a **URL de webhook** e cadastre no GitHub em
-   *Settings → Webhooks* para que cada push faça o deploy.
-
-**[verificar]** Se o Git do hPanel só fizer `git pull` sem rodar build, o passo
-6 precisa ser executado por SSH a cada deploy, ou pelo botão de *Deploy* da
-aplicação Node.js.
+5. A integração do GitHub com o site Node.js executa o build a cada push
+   na branch conectada quando a implantação automática está ativa.
 
 ---
 
@@ -127,7 +119,8 @@ npm run build
 npm run start
 ```
 
-- `npm run build` roda `prisma generate` antes do `next build`.
+- `npm run build` roda `prisma generate` e `prisma migrate deploy` antes
+  do `next build`. A renderização que consulta o MySQL ocorre em runtime.
 - `npm run start` executa `next start`, que lê a porta de `process.env.PORT`.
 
 **[verificar]** No campo *Startup command* da aplicação Node.js, use
@@ -151,10 +144,17 @@ gera saída `standalone` (`next.config.mjs`), o que permite subir apenas
 
 ## 7. Migrations, seed e administrador
 
-Pela primeira vez, por SSH, na raiz da aplicação:
+Execute os comandos uma vez em um terminal com acesso ao MySQL da aplicação.
+Em hospedagem Web/Cloud gerenciada, confirme a disponibilidade do terminal:
+o [guia da Hostinger](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)
+informa que comandos npm de aplicações Node.js rodam no build e podem estar
+indisponíveis via SSH. Para uma importação inicial por phpMyAdmin, confira
+`_prisma_migrations` e as contagens antes de importar um SQL que contenha
+apenas os registros iniciais, gerado a partir de uma base local limpa e migrada.
 
 ```powershell
-npx prisma migrate deploy
+npx prisma migrate status
+npm run db:seed -- --check
 ```
 
 ```powershell
@@ -162,17 +162,19 @@ npm run db:seed
 ```
 
 ```powershell
-npm run db:admin -- --email "voce@lffindustries.com" --nome "Lucas Figueiredo Fernandes"
+npm run db:admin -- --email "voce@lffindustries.com" --nome "Lucas Figueiredo Fernandes" --create-only
 ```
 
-O último comando imprime a senha gerada **uma única vez**. Guarde no gerenciador
-de senhas antes de fechar o terminal. Para definir a senha você mesmo, use
-`ADMIN_PASSWORD` no ambiente do comando.
+O seed insere apenas chaves e slugs ausentes e preserva projetos e galerias
+existentes. Execute-o separadamente do build. Crie o administrador em terminal
+privado e guarde a senha no gerenciador de senhas. Se usar `ADMIN_PASSWORD`,
+carregue-a no ambiente do processo por um mecanismo seguro. Com
+`--create-only`, um e-mail já cadastrado é recusado.
 
 Não existe cadastro público de administrador: esse script é o único caminho.
 
-Para trocar a senha depois, rode o mesmo comando com o mesmo e-mail — ele
-atualiza o hash e **encerra todas as sessões abertas** daquele usuário.
+Em uma troca de senha intencional, omita `--create-only`. O comando atualiza
+o hash e encerra as sessões abertas daquele usuário.
 
 ---
 
@@ -226,9 +228,19 @@ mysqldump -u uXXXXXX_lff -p uXXXXXX_lff > backup-lff-$(date +%F).sql
 
 **Mídia**:
 
-```powershell
-tar -czf uploads-lff-$(date +%F).tar.gz -C /home/uXXXXXX lff-uploads
+```bash
+umask 077
+mkdir -p "$HOME/lff-backups"
+backup="$HOME/lff-backups/uploads-lff-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
+tar -czf "$backup" -C "$UPLOADS_DIR" . && tar -tzf "$backup" >/dev/null
 ```
+
+Mantenha cópias do diretório e do banco produzidas na mesma janela. Verifique
+se o backup do plano inclui o caminho configurado em `UPLOADS_DIR`. A cada
+redeploy de validação, grave uma imagem fictícia, confira o SHA-256 dos bytes
+servidos pela URL direta antes e depois do deploy com cache desabilitado e
+remova a imagem de teste pelo painel. Confirme a restauração em uma pasta
+separada antes de usar um backup em produção.
 
 A Hostinger também faz backup automático no plano Unlimited.
 **[verificar]** a frequência em *Arquivos → Backups* e, se for semanal, mantenha
@@ -280,14 +292,5 @@ Reinicie a aplicação pelo hPanel.
 
 ---
 
-## 14. O que não foi validado aqui
-
-Para não afirmar o que não foi testado:
-
-- Nenhum comando deste guia foi executado na conta Hostinger da LFF.
-- A versão de Node, os limites do plano e o comportamento do deploy via Git
-  **precisam ser conferidos no hPanel**.
-- A captura automatizada de telas com navegador headless (Playwright ou
-  Puppeteer) **não foi instalada no servidor**: hospedagem compartilhada
-  normalmente não tem as bibliotecas do Chromium. Use o fluxo local descrito em
-  `ARCHITECTURE.md` e envie as imagens pela biblioteca de mídia.
+Os testes de navegador rodam fora da hospedagem. Para capturar telas de
+projetos, use o fluxo local descrito em `ARCHITECTURE.md`.

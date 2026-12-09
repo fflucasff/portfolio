@@ -127,9 +127,29 @@ para `h3`.
 
 ---
 
+## Produção na Hostinger · 09/12/2026
+
+- Migration `20261209200751_inicial` verificada em `_prisma_migrations`, concluída
+  e sem rollback. Antes da importação, as contagens de projetos, galerias,
+  produtos, configurações, indicadores, administradores, mídia e leads eram zero.
+- Importação inicial efetuada na Hostinger via phpMyAdmin, com SQL de inserção
+  em transação. O sitemap passou a listar 15 projetos. O conteúdo versionado
+  forneceu também 4 produtos, 4 indicadores e 15 configurações.
+- Administrador inicial criado. Login, cookie `HttpOnly`, `Secure` e
+  `SameSite=Strict`, as sete telas administrativas, exportação CSV e logout
+  verificados no domínio de produção.
+- Diretório privado `lff-uploads` e variável `UPLOADS_DIR` configurados no
+  hPanel. O primeiro redeploy da configuração falhou durante a geração estática
+  do sitemap ao tentar acessar o MySQL. A correção de build e a rota `/uploads`
+  passaram na compilação isolada, com a etapa do Next usando um endereço de
+  banco indisponível.
+- Backup diário de mídia configurado no hPanel com rotação por dia da semana.
+  A primeira execução e a persistência de uma imagem após redeploy seguem em
+  verificação.
+
 ## Em andamento
 
-Nada em andamento. As pendências abaixo não foram iniciadas.
+- Publicação e validação da rota de mídia na Hostinger.
 
 ---
 
@@ -179,8 +199,7 @@ Nada em andamento. As pendências abaixo não foram iniciadas.
 | CSP com `'unsafe-inline'` | `next.config.mjs` | Exigência do runtime do Next; trocar por nonce custaria o cache estático |
 | Sem 2FA | Painel | Senha forte e sessão curta são a proteção atual |
 | Recuperação de senha por script | `npm run db:admin` | Exige acesso ao servidor |
-| `UPLOADS_DIR` precisa ser configurada | Biblioteca de mídia | Sem ela, os arquivos se perdem no deploy. O painel avisa |
-| Nada validado na Hostinger | Deploy | Versão de Node, limites do plano e deploy por Git precisam ser conferidos no hPanel |
+| Escrita de mídia exige `UPLOADS_DIR` | Biblioteca de mídia | Configure um diretório privado e persistente antes de habilitar uploads |
 
 ---
 

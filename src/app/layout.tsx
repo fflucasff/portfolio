@@ -5,12 +5,14 @@ import { getSettings } from '@/lib/content'
 import { env } from '@/lib/env'
 import { siteUrl } from '@/lib/seo'
 
+// O ambiente de build pode ter conectividade com o MySQL diferente do runtime.
+export const dynamic = 'force-dynamic'
+
 /**
  * Metadata global.
  *
  * Le as configuracoes do banco quando ele existe, com fallback para o conteudo
- * versionado. A leitura passa pelo cache por tag, entao continua compativel com
- * a geracao estatica das paginas.
+ * versionado. As leituras em runtime continuam usando o cache por tag.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSettings()

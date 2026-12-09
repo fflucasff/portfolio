@@ -218,9 +218,8 @@ aplicação para sobreviver ao redeploy. Como o Next não serve arquivos de fora
 `public/`, a rota `/uploads/[...caminho]` entrega a mídia com contenção de
 caminho (nada sai do diretório base) e `Cache-Control` imutável.
 
-Quando `UPLOADS_DIR` não está configurada, o painel mostra um aviso explícito de
-que os arquivos vão para `public/uploads` e se perdem no deploy. Não há
-silêncio nem falsa sensação de que está tudo certo.
+Em produção, novos uploads exigem `UPLOADS_DIR` absoluto e fora da aplicação.
+Em desenvolvimento, `public/uploads` é o padrão quando a variável está ausente.
 
 ---
 
@@ -272,5 +271,6 @@ na sessão do navegador e enviada junto com o lead, onde fica gravada no banco.
   `priority` só na primeira dobra.
 - JavaScript compartilhado: ~103 kB. Páginas públicas ficam entre 104 e 116 kB
   no primeiro carregamento.
-- Páginas públicas são estáticas (ou SSG por `generateStaticParams`), com
-  revalidação de 5 minutos. O painel é inteiramente dinâmico.
+- Páginas públicas e sitemap são renderizados em runtime. As consultas
+  públicas continuam em cache por tag por até 5 minutos, com invalidação
+  pelo painel. O `next build` compila sem consultar o banco nas páginas.
