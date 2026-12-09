@@ -1,6 +1,6 @@
 import 'server-only'
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir, unlink, writeFile } from 'node:fs/promises'
+import { mkdir, realpath, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { env } from './env'
 
@@ -17,6 +17,21 @@ export const UPLOADS_PUBLIC_PREFIX = '/uploads'
 
 export function uploadsDir(): string {
   return env.uploadsDir ?? path.join(process.cwd(), 'public', 'uploads')
+}
+
+function dentroDe(base: string, alvo: string): boolean {
+  const relativo = path.relative(base, alvo)
+  return relativo !== '' && relativo !== '..' &&
+    !relativo.startsWith(`..${path.sep}`) && !path.isAbsolute(relativo)
+}
+
+export async function resolverArquivoUpload(segmentos: string[]): Promise<string | null> {
+  if (segmentos.length === 0 || segmentos.some((s) => !s || s === '.' || s === '..' || /[/\\:\x00]/.test(s))) {
+    return null
+  }
+  const base = await realpath(uploadsDir())
+  const alvo = path.join(base, ...segmentos)
+  return dentroDe(base, await realpath(alvo)) ? alvo : null
 }
 
 /** Tipos aceitos, conferidos pela assinatura do arquivo, nao pela extensao. */
@@ -161,18 +176,25 @@ export async function salvarUpload(arquivo: File, pasta?: string): Promise<Arqui
     .replace(/[^a-z0-9-]/g, '')
     .slice(0, 40)
 
-  const base = uploadsDir()
-  const destinoDir = subpasta ? path.join(base, subpasta) : base
-  const resolvido = path.resolve(destinoDir)
-  if (!resolvido.startsWith(path.resolve(base))) {
-    throw new ErroDeUpload('Pasta invalida.')
+  const configurado = uploadsDir()
+  const raizApp = await realpath(process.cwd())
+  if (env.isProduction && (!env.uploadsDir || !path.isAbsolute(configurado))) {
+    throw new ErroDeUpload('Configure UPLOADS_DIR com um caminho absoluto e persistente.')
+  }
+  await mkdir(configurado, { recursive: true, mode: 0o700 })
+  const base = await realpath(configurado)
+  if (env.isProduction && (base === raizApp || dentroDe(raizApp, base))) {
+    throw new ErroDeUpload('UPLOADS_DIR deve ficar fora da aplicação.')
   }
 
-  await mkdir(resolvido, { recursive: true })
+  const destino = subpasta ? path.join(base, subpasta) : base
+  await mkdir(destino, { recursive: true, mode: 0o700 })
+  const resolvido = await realpath(destino)
+  if (subpasta && !dentroDe(base, resolvido)) throw new ErroDeUpload('Pasta inválida.')
 
   const nomeArquivo = nomeSeguro(arquivo.name || 'arquivo', assinatura.ext)
   const caminhoAbsoluto = path.join(resolvido, nomeArquivo)
-  await writeFile(caminhoAbsoluto, buffer)
+  await writeFile(caminhoAbsoluto, buffer, { flag: 'wx', mode: 0o600 })
 
   const url = subpasta
     ? `${UPLOADS_PUBLIC_PREFIX}/${subpasta}/${nomeArquivo}`
@@ -193,10 +215,8 @@ export async function salvarUpload(arquivo: File, pasta?: string): Promise<Arqui
 export async function removerUpload(url: string): Promise<void> {
   if (!url.startsWith(`${UPLOADS_PUBLIC_PREFIX}/`)) return
   const relativo = url.slice(UPLOADS_PUBLIC_PREFIX.length + 1)
-  const base = path.resolve(uploadsDir())
-  const alvo = path.resolve(path.join(base, relativo))
-  if (!alvo.startsWith(base)) return
-  await unlink(alvo).catch(() => undefined)
+  const alvo = await resolverArquivoUpload(relativo.split('/')).catch(() => null)
+  if (alvo) await unlink(alvo).catch(() => undefined)
 }
 
 /** Identidade do conteudo, usada para evitar duplicata na biblioteca. */

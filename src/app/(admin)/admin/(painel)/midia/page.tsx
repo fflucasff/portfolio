@@ -51,11 +51,10 @@ export default async function MidiaPage() {
       />
 
       {!env.uploadsDir ? (
-        <Alert tone="warning" className="mb-8" titulo="Armazenamento não persistente">
-          <span className="font-mono">UPLOADS_DIR</span> não está configurada, então os arquivos vão
-          para <span className="font-mono">public/uploads</span>, dentro do projeto. Em produção isso
-          se perde a cada deploy. Aponte a variável para uma pasta fora da aplicação antes de usar a
-          biblioteca de verdade. O caminho está em DEPLOY_HOSTINGER.md.
+        <Alert tone="warning" className="mb-8" titulo="Armazenamento persistente não configurado">
+          {env.isProduction
+            ? 'Para habilitar novos uploads, configure UPLOADS_DIR com um caminho absoluto fora da aplicação.'
+            : 'Neste ambiente, os uploads são gravados em public/uploads.'}
         </Alert>
       ) : null}
 

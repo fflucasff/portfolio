@@ -20,8 +20,9 @@ next-env.d.ts
 .env.production.local
 
 # midia enviada pelo painel (persistente, fora do git)
-public/uploads/
-uploads/
+/public/uploads/
+/uploads/
+/.data/uploads/
 
 # testes
 coverage/
