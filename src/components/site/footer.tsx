@@ -5,7 +5,7 @@ import { Simbolo } from './logo'
 
 const colunas = [
   {
-    titulo: 'Solucoes',
+    titulo: 'Soluções',
     links: [
       { href: '/solucoes/websites-e-landing-pages', rotulo: 'Websites e landing pages' },
       { href: '/solucoes/software-personalizado', rotulo: 'Software personalizado' },

@@ -1,40 +1,60 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 /**
  * Entrada por scroll.
  *
- * Quando a pessoa pede menos movimento, o conteudo aparece sem animacao
- * nenhuma, e nao apenas mais rapido.
+ * O conteudo nasce visivel no HTML. A classe `lff-reveal` so esconde quando o
+ * script de ativacao marcou o documento, entao sem JavaScript nada some, e o
+ * rastreador le a pagina inteira. Quem pede menos movimento recebe o conteudo
+ * sem transicao, pela regra global de prefers-reduced-motion.
  */
 export function Reveal({
   children,
   delay = 0,
-  y = 20,
   className,
 }: {
   children: ReactNode
   delay?: number
-  y?: number
   className?: string
 }) {
-  const reduzir = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
 
-  if (reduzir) {
-    return <div className={className}>{children}</div>
-  }
+  useEffect(() => {
+    const alvo = ref.current
+    if (!alvo) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      alvo.dataset.visivel = 'sim'
+      return
+    }
+
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (entrada.isIntersecting) {
+            alvo.dataset.visivel = 'sim'
+            observador.disconnect()
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
+    )
+
+    observador.observe(alvo)
+    return () => observador.disconnect()
+  }, [])
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      ref={ref}
+      className={cn('lff-reveal', className ?? '')}
+      style={delay ? ({ '--reveal-delay': `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

@@ -123,12 +123,12 @@ export default async function ProjetoPage({ params }: Props) {
             <div className="grid gap-16 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
               <div>
                 <Bloco titulo="Contexto" texto={projeto.contexto} />
-                <Bloco titulo="Participacao" texto={projeto.participacao} />
+                <Bloco titulo="Participação" texto={projeto.participacao} />
                 <Bloco titulo="Problema" texto={projeto.problema} />
-                <Bloco titulo="Solucao" texto={projeto.solucao} />
+                <Bloco titulo="Solução" texto={projeto.solucao} />
                 <Bloco titulo="Decisão de design" texto={projeto.decisao} />
                 <Bloco titulo="Resultado técnico" texto={projeto.resultado} />
-                <Bloco titulo="Descricao" texto={projeto.descricao} />
+                <Bloco titulo="Descrição" texto={projeto.descricao} />
               </div>
 
               <aside className="lg:sticky lg:top-28 lg:self-start">

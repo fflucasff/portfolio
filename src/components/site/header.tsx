@@ -9,7 +9,7 @@ import { MarcaLink } from './logo'
 import { cn } from '@/lib/utils'
 
 const navegacao = [
-  { href: '/solucoes', rotulo: 'Solucoes' },
+  { href: '/solucoes', rotulo: 'Soluções' },
   { href: '/projetos', rotulo: 'Projetos' },
   { href: '/labs', rotulo: 'Labs' },
   { href: '/sobre', rotulo: 'Sobre' },

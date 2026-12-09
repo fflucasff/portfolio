@@ -8,7 +8,7 @@ import { getServices } from '@/lib/content'
 import { breadcrumbSchema, jsonLd, metadataDePagina } from '@/lib/seo'
 
 export const metadata: Metadata = metadataDePagina({
-  titulo: 'Solucoes',
+  titulo: 'Soluções',
   descricao:
     'Websites, software personalizado, plataformas SaaS, automação, inteligência artificial, tracking, integrações e infraestrutura. Oito frentes da LFF Industries.',
   caminho: '/solucoes',
@@ -93,7 +93,7 @@ export default function SolucoesPage() {
           __html: jsonLd(
             breadcrumbSchema([
               { nome: 'Inicio', caminho: '/' },
-              { nome: 'Solucoes', caminho: '/solucoes' },
+              { nome: 'Soluções', caminho: '/solucoes' },
             ]),
           ),
         }}

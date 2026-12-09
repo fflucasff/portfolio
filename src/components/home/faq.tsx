@@ -8,7 +8,7 @@ export function Faq({ titulo = 'O que todo mundo pergunta antes de fechar' }: { 
   return (
     <section className="border-b border-border-subtle" aria-labelledby="faq-titulo">
       <div className="shell py-24 md:py-32">
-        <SectionHeading label="Duvidas" titulo={<span id="faq-titulo">{titulo}</span>} />
+        <SectionHeading label="Dúvidas" titulo={<span id="faq-titulo">{titulo}</span>} />
 
         <div className="mt-14 border-t border-border-subtle">
           {itens.map((item) => (

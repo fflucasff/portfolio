@@ -42,7 +42,7 @@ export default async function LinksPage() {
     },
     {
       href: '/solucoes',
-      rotulo: 'Solucoes',
+      rotulo: 'Soluções',
       texto: 'Oito frentes de trabalho',
       icone: <ArrowUpRight size={18} aria-hidden="true" />,
       externo: false,

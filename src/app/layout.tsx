@@ -60,6 +60,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-theme="dark">
+      <head>
+        {/* Marca o documento antes da pintura: as entradas por scroll so
+            escondem conteudo quando ha JavaScript para revela-lo de volta. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.setAttribute('data-reveal-ativo','sim')",
+          }}
+        />
+      </head>
       <body>
         <a className="pular-link t-label" href="#conteudo">
           Pular para o conteúdo

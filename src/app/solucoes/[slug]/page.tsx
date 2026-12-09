@@ -126,7 +126,7 @@ export default async function SolucaoPage({ params }: Props) {
       {servico.perguntas.length > 0 ? (
         <section className="border-b border-border-subtle bg-surface">
           <div className="shell py-24">
-            <SectionHeading label="Duvidas" titulo={`Sobre ${servico.nome.toLowerCase()}`} />
+            <SectionHeading label="Dúvidas" titulo={`Sobre ${servico.nome.toLowerCase()}`} />
             <div className="mt-12 border-t border-border-subtle">
               {servico.perguntas.map((item) => (
                 <details key={item.pergunta} className="group border-b border-border-subtle">
@@ -171,7 +171,7 @@ export default async function SolucaoPage({ params }: Props) {
           __html: jsonLd(
             breadcrumbSchema([
               { nome: 'Inicio', caminho: '/' },
-              { nome: 'Solucoes', caminho: '/solucoes' },
+              { nome: 'Soluções', caminho: '/solucoes' },
               { nome: servico.nome, caminho: `/solucoes/${servico.slug}` },
             ]),
           ),

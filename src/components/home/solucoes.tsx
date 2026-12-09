@@ -35,7 +35,7 @@ export function Solucoes() {
     <section className="border-b border-border-subtle bg-surface" aria-labelledby="solucoes-titulo">
       <div className="shell py-24 md:py-32">
         <SectionHeading
-          label="Solucoes"
+          label="Soluções"
           titulo={<span id="solucoes-titulo">Oito frentes. A maioria dos projetos combina duas ou três.</span>}
           texto="Cada frente tem página própria, com o problema que resolve, o que é entregue e como o trabalho anda."
         />
