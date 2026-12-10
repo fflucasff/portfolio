@@ -155,22 +155,43 @@ para `h3`.
   exibiu as UTMs no painel e foi removido por identificador exato.
 - Backup manual `lff-uploads-backup-2026-12-09.tar.gz` criado no gerenciador
   da Hostinger, com permissão 600. A pasta de mídia está com permissão 700.
-  Cron diário configurado às 00h UTC, com rotação por dia da semana.
-  A execução automática e uma restauração de teste seguem pendentes.
+  Cron diário às 00h UTC, com rotação por dia da semana e execução
+  validada sob demanda em 10/12/2026.
 - Typecheck, lint e 64 testes unitários passaram. A suíte pública de 44
   testes em desktop e celular teve 35 aprovados na primeira execução. Os
   9 restantes passaram na reexecução direcionada com um worker.
 
 ---
 
+## Dependências e recuperação de mídia · 09–10/12/2026
+
+- A partir de `67ec344`, as auditorias npm registraram 4 entradas de
+  produção e 13 no total. O worktree aplicou PostCSS 8.5.34 também ao
+  Next.js 15.5.29, migrou para Zod 4.6.7 e removeu `sanitize-html` e
+  seus tipos, sem uso no aplicativo. As dependências de desenvolvimento
+  ESLint, tsx, Vitest e os tipos do Node foram ajustadas.
+- Em Linux com Node.js 22.24.0 e npm 10.9.9, passaram `npm ci`, a verificação
+  da árvore de dependências, typecheck, lint, 64 testes unitários, build e
+  57 testes E2E com MySQL de teste. `npm audit` e `npm audit --omit=dev`
+  retornaram zero vulnerabilidades. A produção permanece em `67ec344`.
+- A Hostinger gerou um tar.gz da biblioteca de mídia com um PNG fictício.
+  O arquivo foi extraído em uma pasta isolada e o PNG restaurado correspondeu
+  aos 68 bytes originais, com SHA-256
+  `3ca2cfbf168de42964f586f5265c4715bdc593bfe9c51ab65b0364aade7ac782`.
+  A mídia fictícia foi retirada de produção e a URL voltou a HTTP 404.
+  A aplicação isolada também serviu os bytes restaurados pela rota `/uploads`.
+- O cron com comando inline foi substituído por `backup-media-hostinger.sh`.
+  O cron diário, acionado sob demanda, gerou `lff-backups/Thu.tgz` às 00h40
+  de Brasília em 10/12. A cópia tem permissão 600 e foi extraída em uma segunda
+  pasta isolada. Ela continha três diretórios e nenhum arquivo depois da
+  limpeza da mídia fictícia. O cron anterior e o temporário foram removidos.
+
 ## Pendente
 
 ### P0
 
-- [ ] Confirmar a primeira execução agendada do backup da mídia e validar uma
-      restauração em diretório separado.
-- [ ] Auditar e corrigir as dependências e executar a revisão de segurança
-      ampla em uma etapa dedicada.
+- [ ] Publicar, em etapa própria, o patch de dependências validado em isolamento.
+      A revisão ampla de segurança da aplicação permanece pendente.
 - [ ] Investigar a latência intermitente observada na primeira execução
       paralela dos testes públicos. Uma verificação HTTP posterior respondeu
       em menos de 250 ms para as dez rotas consultadas.
@@ -192,8 +213,8 @@ para `h3`.
 ### P2
 
 - [ ] **LFF Insights.** As tabelas `Article` e `ArticleCategory` existem no
-      schema, mas não há interface nem rota. `sanitize-html` já está instalado
-      para quando o editor for feito.
+      schema, mas não há interface nem rota. Definir a sanitização de HTML
+      com a implementação do editor.
 - [ ] **LFF Project Studio no servidor.** A captura por URL no backend depende
       de Chromium na hospedagem, o que compartilhada normalmente não tem, e
       exigiria proteção contra SSRF. **O que existe e funciona:**

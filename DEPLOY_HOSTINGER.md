@@ -235,11 +235,22 @@ backup="$HOME/lff-backups/uploads-lff-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
 tar -czf "$backup" -C "$UPLOADS_DIR" . && tar -tzf "$backup" >/dev/null
 ```
 
-Na LFF, a mídia está em `/home/u909132333/lff-uploads` com permissão 700,
-fora do diretório publicado. O cron de mídia do hPanel roda às 00h UTC e
-mantém até sete cópias diárias em `lff-backups`, dentro da conta. Ele valida
-o índice do arquivo antes de substituir a cópia do dia. A primeira execução
-agendada segue pendente de conferência no hPanel.
+Na LFF, a mídia está em `/home/u909132333/lff-uploads` com permissão 700.
+O [script versionado](scripts/backup-media-hostinger.sh) foi enviado como
+arquivo LF para a raiz privada com o nome `lff-backup-media.sh`. Use o
+upload binário do gerenciador de arquivos para preservar as quebras LF.
+
+No hPanel, o cron personalizado usa `0 0 * * *` (00h UTC, 21h de Brasília):
+
+```bash
+/bin/sh /home/u909132333/lff-backup-media.sh /home/u909132333
+```
+
+O script mantém até sete cópias em `lff-backups`, com permissão 600. Cada cópia
+é validada antes de substituir a versão daquele dia da semana. Em 10/12/2026,
+a execução sob demanda da tarefa diária gerou `Thu.tgz`, que foi extraído em
+uma pasta isolada. Para repetir a conferência, veja a saída do cron e baixe
+somente a cópia correspondente.
 
 Para uma cópia manual, abra a raiz privada no gerenciador de arquivos,
 selecione apenas `lff-uploads` e use **Arquivar → .tar.gz**. Restrinja a cópia

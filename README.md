@@ -34,7 +34,8 @@ painel em `/admin`, sem tocar em código e sem novo deploy.
 
 ## Rodar localmente
 
-Requisitos: Node 20.9+ e, para o painel, um MySQL acessível.
+Para desenvolvimento e testes, use Node.js 22.12+ ou Node.js 20.19+ na
+série 20. Para usar o painel, configure também um MySQL acessível.
 
 ```powershell
 npm install
