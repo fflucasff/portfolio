@@ -271,3 +271,11 @@ docker run -d --name lff-mysql-dev -e MYSQL_ROOT_PASSWORD=lffroot -e MYSQL_DATAB
   em 390 e 1440 px confirmou movimento, pausa e preferência de movimento reduzido.
 - npm ci instalou 407 pacotes locais. npm audit completo e --omit=dev retornaram
   zero. Falta comparar os 8 achados da Hostinger com os pacotes e versões do painel.
+
+### Correção dos alertas da Hostinger
+
+- Next.js e eslint-config-next atualizados de 15.5.29 para 15.5.31.
+  A versão cobre os sete CVEs legíveis do painel de 26/12/2026.
+  O último identificador estava oculto. Conferir a próxima análise da Hostinger.
+- Build Next sem migrations, TypeScript, 64 testes e ambas as auditorias npm
+  passaram. Página inicial, projetos, login e saúde responderam 200 localmente.
