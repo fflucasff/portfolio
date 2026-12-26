@@ -1,3 +1,4 @@
+import { Binario } from '@/components/site/binario'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Simbolo } from '@/components/site/logo'
@@ -12,6 +13,7 @@ import { siteSettings } from '@/content/site'
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border-subtle">
+      <Binario />
       <div className="absolute inset-0 grid-tecnico opacity-50" aria-hidden="true" />
       <div
         className="pointer-events-none absolute -left-40 top-1/4 h-[560px] w-[560px] rounded-full opacity-[0.06] blur-[120px]"

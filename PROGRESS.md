@@ -263,3 +263,11 @@ docker run -d --name lff-mysql-dev -e MYSQL_ROOT_PASSWORD=lffroot -e MYSQL_DATAB
 
 `prisma migrate dev` precisa de um banco sombra, então rode-o com o usuário
 `root` do contêiner. Em produção, só `prisma migrate deploy`.
+
+## Página inicial e links · 26/12/2026
+
+- Binário inspirado em 8cfff95 e faixa contínua com pausa e movimento reduzido.
+- Build, TypeScript, lint dos arquivos alterados e 64 testes passaram. Chromium
+  em 390 e 1440 px confirmou movimento, pausa e preferência de movimento reduzido.
+- npm ci instalou 407 pacotes locais. npm audit completo e --omit=dev retornaram
+  zero. Falta comparar os 8 achados da Hostinger com os pacotes e versões do painel.

@@ -1,3 +1,4 @@
+import { Binario } from '@/components/site/binario'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
@@ -80,6 +81,7 @@ export default async function LinksPage() {
 
   return (
     <section className="relative min-h-[80vh] overflow-hidden">
+      <Binario />
       <div className="absolute inset-0 grid-tecnico opacity-40" aria-hidden="true" />
       <div className="shell relative max-w-shell-narrow py-20 md:py-28">
         <div className="flex flex-col items-center text-center">

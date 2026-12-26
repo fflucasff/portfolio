@@ -1,3 +1,4 @@
+import { Tecnologias } from '@/components/home/tecnologias'
 import { Hero } from '@/components/home/hero'
 import { Autoridade } from '@/components/home/autoridade'
 import { ProjetosSelecionados } from '@/components/home/projetos-selecionados'
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Tecnologias />
       <Autoridade />
       <ProjetosSelecionados />
       <Solucoes />
