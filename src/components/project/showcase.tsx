@@ -39,7 +39,7 @@ type Props = {
   prioridade?: boolean
   className?: string
   /** Em listagem o fundo fica mais discreto do que na pagina do caso. */
-  contexto?: 'listagem' | 'caso'
+  contexto?: 'listagem' | 'destaque' | 'caso'
 }
 
 const proporcao = 'aspect-[8/5]'
@@ -47,8 +47,8 @@ const proporcao = 'aspect-[8/5]'
 export function ProjectShowcase({ projeto, prioridade = false, className, contexto = 'listagem' }: Props) {
   const fundo = projeto.corDestaque ?? 'var(--surface-raised)'
   const tamanhos =
-    contexto === 'caso'
-      ? '(max-width: 768px) 100vw, 1200px'
+    contexto !== 'listagem'
+      ? '(max-width: 1280px) 100vw, 1240px'
       : '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px'
 
   const imagem = (extra?: string) => (

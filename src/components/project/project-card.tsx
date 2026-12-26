@@ -32,6 +32,7 @@ export function ProjectCard({
       >
         <ProjectShowcase
           projeto={projeto}
+          contexto={destaque ? 'destaque' : 'listagem'}
           prioridade={prioridade}
           className="transition-transform duration-700 ease-lff group-hover:scale-[1.012]"
         />
